@@ -1,0 +1,2258 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>二战风云</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(90deg,#b3c6ae09 1px,transparent 1px),linear-gradient(#b3c6ae09 1px,transparent 1px),radial-gradient(ellipse at top,#303e39,#101818 85%);background-size:44px 44px,44px 44px,auto;color:#eee6ce;font:15px/1.7 system-ui;min-height:100vh}main{width:min(1180px,96%);margin:auto;padding:22px 0}header,section{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{border-bottom:1px solid #ffffff30;padding-bottom:14px}strong{font: bold 29px serif;letter-spacing:5px}small,b{color:#e3bd74;letter-spacing:2px}article{max-width:530px;margin:9vh auto;background:#192320ed;border:1px solid #978762;padding:38px;box-shadow:0 25px 80px #0006}h1{font: bold 38px serif;letter-spacing:4px}button,input{font:inherit;padding:10px 17px;background:#283531;color:inherit;border:1px solid #708077;cursor:pointer;border-radius:3px;margin:3px}button:hover,.on,.gold{background:#e4bd75;color:#151e19}button:disabled{opacity:.38;cursor:default}input{width:55%;text-transform:uppercase}article p,details{border-top:1px solid #ffffff25;padding:14px 0;color:#becac1}#msg{position:fixed;bottom:5%;left:50%;transform:translateX(-50%);background:#873e30;z-index:5}svg{display:block;width:100%;margin:12px auto;background:#0a13136b;border:1px solid #ffffff20}g{cursor:pointer}g:hover polygon{stroke:white;stroke-width:3}text{text-anchor:middle;pointer-events:none;fill:white;font-weight:bold}aside{color:#bbc5bb;font-size:14px;padding:10px 0}summary{cursor:pointer}#cards button{font-size:14px}a{color:#efc986}
+
+main{width:min(1680px,98%);padding:10px 0}header{padding:4px 12px}#msg:not(:empty){padding:10px 22px;border-radius:6px}button{padding:6px 12px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 254px;gap:12px}
+.map{overflow:auto;background:radial-gradient(ellipse,#41412c,#101a19);border:1px solid #786c4a;position:relative}
+#field{display:block;width:100%;cursor:pointer}
+.panel,dialog{background:#172220;border:1px solid #686855;color:#eee6ce;padding:15px}
+.panel{font-size:14px}.panel p{min-height:84px;background:#23322e;padding:10px;margin:8px 0}.panel button{width:100%;text-align:left;margin:3px 0}.panel small{display:block;margin:9px 0 4px}.panel em{float:right;font-style:normal;opacity:.75;font-size:12px}
+dialog{max-width:96vw}dialog::backdrop{background:#06100fd9}td,th{padding:10px;border-bottom:1px solid #ffffff26;text-align:left}td canvas{width:130px}td b{font-size:24px}#roll{position:fixed;left:50%;top:35%;transform:translate(-50%,-50%);background:#101b19f5;border:1px solid #d9bc77;box-shadow:0 16px 60px #0009;text-align:center;padding:16px 35px;pointer-events:none}#roll div{font-size:48px;line-height:1.3}#roll span{display:inline-block;animation:toss .17s infinite alternate}@keyframes toss{to{transform:rotate(26deg) translateY(-6px)}}.bar{padding:8px;font-size:14px}.bar b{font-size:18px}.bar button{font-size:14px}
+@media(max-width:900px){.layout{display:block}#field{min-width:940px}.map{max-height:64vh}.panel button{width:auto;margin:4px}.panel em{display:none}}
+
+main{width:99%;max-width:2200px}body,.bar,.bar button,.panel,.panel button{font-size:17px}.layout{grid-template-columns:minmax(0,1fr) 318px}.map{max-height:calc(100vh - 165px);min-height:320px}.panel{padding:12px}.panel p{min-height:0}.panel small{font-size:15px}.panel em{font-size:14px}
+#veil{position:fixed;inset:0;display:grid;place-items:center;background:#06110fd4;z-index:4;cursor:pointer}
+.report{width:min(760px,96vw);background:linear-gradient(145deg,#253630,#101917);border:1px solid #d4b273;box-shadow:0 28px 120px #000b;text-align:center;padding:30px 12px}.report h2{margin:8px}.sides{display:grid;grid-template-columns:1fr 50px 1fr;align-items:center;font-size:clamp(20px,3vw,34px);font-weight:bold;margin:16px 0}.face{display:inline-block;font:clamp(44px,6vw,78px)/1.2 system-ui}.spin{animation:toss .12s infinite alternate}.drop{transition:.65s;opacity:0;transform:translateY(55px) rotate(55deg)}.report footer{color:#e5c58b;margin-top:16px}.report canvas{width:110px;display:block;margin:auto}.stats{background:#101a18;padding:10px;border-left:3px solid #bf9f63;font-size:16px}.stats canvas{float:right;width:70px}.stats b{font-size:22px}
+@media(max-width:950px){.layout{display:block}.map{max-height:62vh}}
+
+.map{height:calc(100vh - 166px);overflow:hidden;background:radial-gradient(ellipse at center,#446369,#142d37 85%);isolation:isolate}
+.map canvas{position:absolute;inset:0;width:100%;height:100%;min-width:0!important;touch-action:none}
+#field{cursor:grab}#field:active{cursor:grabbing}
+.map output{position:absolute;bottom:9px;left:10px;background:#102027db;padding:4px 12px;color:#e1d6ae;font-size:13px;pointer-events:none;border-radius:4px}
+@media(max-width:950px){.map{height:60vh}}
+#readout:empty{display:none}
+#turnNotice{position:fixed;top:35%;left:50%;transform:translate(-50%,-50%);z-index:3;pointer-events:none;background:#10231ff2;border:1px solid #dbb577;padding:20px 58px;text-align:center;box-shadow:0 15px 60px #0009;animation:notice 1.9s both}#turnNotice h2{margin:5px;letter-spacing:6px;font-size:30px}@keyframes notice{0%,100%{opacity:0}15%,83%{opacity:1}}#discard{text-align:center;border-color:#d9ae6a;margin-top:9px}
+.entry{margin:5vh auto;padding:30px 38px;background:linear-gradient(145deg,#273833,#111d1d);border-top:4px solid #d0ae6d}
+#bannerMap{display:block;width:100%;margin:0 0 20px;border:1px solid #af9561}.home{box-shadow:0 20px 70px #0006}.entry h1{font-size:48px;letter-spacing:9px;margin:16px 0}
+.entry>button.gold,.entry>button.gold+button{display:block;width:100%;margin:12px 0;padding:14px;font-weight:bold;letter-spacing:3px}
+.entry select{width:100%;font:inherit;background:#142220;color:#fee1a2;padding:12px;border:1px solid #827457}
+.entry footer{margin-top:20px;display:flex;justify-content:space-between}
+#mini{background:#102429;display:block;width:100%;margin:12px 0}
+#summary,#counts{font-size:14px;color:#d0d9c9}
+#mapTitle{width:min(35vw,400px);padding:6px 10px}
+.palette{background:#162522;border:1px solid #52645c;padding:15px;overflow:auto;max-height:calc(100vh - 166px)}
+.palette h4{margin:12px 0 5px;border-top:1px solid #ffffff24;padding-top:9px;color:#e9dabb}
+.palette button{font-size:14px;padding:6px 9px;margin:2px}
+.palette p{font-size:13px;color:#9fac9f}
+.workshop #field{cursor:crosshair}
+@media(max-width:950px){.palette{max-height:none}}
+.announcement{position:fixed;inset:0;display:grid;place-items:center;background:#06110fc9;z-index:12;pointer-events:auto}
+.announcement .report{animation:brief .28s ease-out}
+@keyframes brief{from{opacity:0;transform:translateY(16px)}}
+.loadout{max-width:830px;margin:6vh auto}
+.pool,.slots,.resultTeams{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.slots{grid-template-columns:repeat(3,1fr)}
+.resultTeams{grid-template-columns:1fr 1fr;margin:8px 0 20px}
+.slots button,.pool button{padding:10px 4px;text-align:center;margin:0}
+.loadout section{margin:18px 0}
+.panel .slots button{font-size:14px;padding:5px 1px}
+.panel{max-height:calc(100vh - 166px);overflow:auto}
+@media(max-width:750px){.pool{grid-template-columns:repeat(3,1fr)}.panel{max-height:none}}
+#veil.escort{inset:auto 1% 8% auto;max-width:min(318px,94vw);background:none;cursor:default}
+#veil.escort .report{box-sizing:border-box;width:100%;padding:15px;font-size:15px}
+#veil.escort h2{font-size:18px}
+#veil.escort button{padding:8px}
+.announcement .report{animation:dispatch .5s ease-out}
+@keyframes dispatch{from{opacity:0;transform:translateY(32px) scale(.86)}to{opacity:1;transform:none}}
+</style>
+<main><header><strong>✦ 二战风云</strong><small id=status>双人战棋　 /　 V0.20</small></header><div id=root></div><span id=msg></span></main>
+<script>
+const apiBase=''
+const gameMode=apiBase?'双人联机':'同机双人测试'
+const requestGame=(()=>{
+ if(apiBase)return options=>fetch(apiBase+'/api/game',options)
+const map={"cells": [[2, 2], [3, 2], [4, 2], [5, 2], [6, 2], [7, 2], [8, 2], [9, 2], [10, 2], [11, 2], [12, 2], [13, 2], [14, 2], [15, 2], [16, 2], [17, 2], [1, 3], [2, 3], [3, 3], [4, 3], [5, 3], [6, 3], [7, 3], [8, 3], [9, 3], [10, 3], [11, 3], [12, 3], [13, 3], [14, 3], [15, 3], [16, 3], [17, 3], [18, 3], [0, 4], [1, 4], [2, 4], [3, 4], [4, 4], [5, 4], [6, 4], [7, 4], [8, 4], [9, 4], [10, 4], [11, 4], [12, 4], [13, 4], [14, 4], [15, 4], [16, 4], [17, 4], [18, 4], [19, 4], [0, 5], [1, 5], [2, 5], [3, 5], [4, 5], [5, 5], [6, 5], [7, 5], [8, 5], [9, 5], [10, 5], [11, 5], [12, 5], [13, 5], [14, 5], [15, 5], [16, 5], [17, 5], [18, 5], [19, 5], [20, 5], [0, 6], [1, 6], [2, 6], [3, 6], [4, 6], [5, 6], [6, 6], [7, 6], [8, 6], [9, 6], [10, 6], [11, 6], [12, 6], [13, 6], [14, 6], [15, 6], [16, 6], [17, 6], [18, 6], [19, 6], [20, 6], [0, 7], [1, 7], [2, 7], [3, 7], [4, 7], [5, 7], [6, 7], [7, 7], [8, 7], [9, 7], [10, 7], [11, 7], [12, 7], [13, 7], [14, 7], [15, 7], [16, 7], [17, 7], [18, 7], [19, 7], [20, 7], [0, 8], [1, 8], [2, 8], [3, 8], [4, 8], [5, 8], [6, 8], [7, 8], [8, 8], [9, 8], [10, 8], [11, 8], [12, 8], [13, 8], [14, 8], [15, 8], [16, 8], [17, 8], [18, 8], [19, 8], [20, 8], [0, 9], [1, 9], [2, 9], [3, 9], [4, 9], [5, 9], [6, 9], [7, 9], [8, 9], [9, 9], [10, 9], [11, 9], [12, 9], [13, 9], [14, 9], [15, 9], [16, 9], [17, 9], [18, 9], [19, 9], [1, 10], [2, 10], [3, 10], [4, 10], [5, 10], [6, 10], [7, 10], [8, 10], [9, 10], [10, 10], [11, 10], [12, 10], [13, 10], [14, 10], [15, 10], [16, 10], [17, 10], [18, 10], [2, 11], [3, 11], [4, 11], [5, 11], [6, 11], [7, 11], [8, 11], [9, 11], [10, 11], [11, 11], [12, 11], [13, 11], [14, 11], [15, 11], [16, 11], [17, 11], [1, 1], [2, 1], [3, 1], [4, 1], [5, 1], [6, 1], [7, 1], [8, 1], [9, 1], [10, 1], [11, 1], [12, 1], [13, 1], [14, 1], [15, 1], [16, 1], [17, 1], [18, 1], [1, 2], [18, 2], [19, 2], [0, 3], [19, 3], [20, 4], [20, 9], [0, 10], [19, 10], [1, 11], [18, 11], [19, 11], [1, 12], [2, 12], [3, 12], [4, 12], [5, 12], [6, 12], [7, 12], [8, 12], [9, 12], [10, 12], [11, 12], [12, 12], [13, 12], [14, 12], [15, 12], [16, 12], [17, 12], [18, 12], [0, 1], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0], [16, 0], [17, 0], [18, 0], [19, 0], [0, 13], [1, 13], [2, 13], [3, 13], [4, 13], [5, 13], [6, 13], [7, 13], [8, 13], [9, 13], [10, 13], [11, 13], [12, 13], [13, 13], [14, 13], [15, 13], [16, 13], [17, 13], [18, 13], [19, 12]], "terrain": [0, 0, 0, 3, 3, 0, 1, 1, 1, 2, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 3, 0, 4, 1, 1, 1, 2, 2, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 1, 1, 1, 1, 2, 2, 4, 3, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 2, 2, 1, 2, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 1, 1, 1, 0, 4, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 2, 1, 2, 2, 2, 2, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 2, 2, 4, 1, 1, 1, 1, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 2, 2, 1, 1, 1, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 2, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 4, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 3, 4, 0, 0, 0], "adj": [[1, 16, 17, 192, 193, 210], [0, 2, 17, 18, 193, 194], [1, 3, 18, 19, 194, 195], [2, 4, 19, 20, 195, 196], [3, 5, 20, 21, 196, 197], [4, 6, 21, 22, 197, 198], [5, 7, 22, 23, 198, 199], [6, 8, 23, 24, 199, 200], [7, 9, 24, 25, 200, 201], [8, 10, 25, 26, 201, 202], [9, 11, 26, 27, 202, 203], [10, 12, 27, 28, 203, 204], [11, 13, 28, 29, 204, 205], [12, 14, 29, 30, 205, 206], [13, 15, 30, 31, 206, 207], [14, 31, 32, 207, 208, 211], [0, 17, 35, 36, 210, 213], [0, 1, 16, 18, 36, 37], [1, 2, 17, 19, 37, 38], [2, 3, 18, 20, 38, 39], [3, 4, 19, 21, 39, 40], [4, 5, 20, 22, 40, 41], [5, 6, 21, 23, 41, 42], [6, 7, 22, 24, 42, 43], [7, 8, 23, 25, 43, 44], [8, 9, 24, 26, 44, 45], [9, 10, 25, 27, 45, 46], [10, 11, 26, 28, 46, 47], [11, 12, 27, 29, 47, 48], [12, 13, 28, 30, 48, 49], [13, 14, 29, 31, 49, 50], [14, 15, 30, 32, 50, 51], [15, 31, 33, 51, 52, 211], [32, 52, 53, 211, 212, 214], [35, 54, 213], [16, 34, 36, 54, 55, 213], [16, 17, 35, 37, 55, 56], [17, 18, 36, 38, 56, 57], [18, 19, 37, 39, 57, 58], [19, 20, 38, 40, 58, 59], [20, 21, 39, 41, 59, 60], [21, 22, 40, 42, 60, 61], [22, 23, 41, 43, 61, 62], [23, 24, 42, 44, 62, 63], [24, 25, 43, 45, 63, 64], [25, 26, 44, 46, 64, 65], [26, 27, 45, 47, 65, 66], [27, 28, 46, 48, 66, 67], [28, 29, 47, 49, 67, 68], [29, 30, 48, 50, 68, 69], [30, 31, 49, 51, 69, 70], [31, 32, 50, 52, 70, 71], [32, 33, 51, 53, 71, 72], [33, 52, 72, 73, 214, 215], [34, 35, 55, 75, 76], [35, 36, 54, 56, 76, 77], [36, 37, 55, 57, 77, 78], [37, 38, 56, 58, 78, 79], [38, 39, 57, 59, 79, 80], [39, 40, 58, 60, 80, 81], [40, 41, 59, 61, 81, 82], [41, 42, 60, 62, 82, 83], [42, 43, 61, 63, 83, 84], [43, 44, 62, 64, 84, 85], [44, 45, 63, 65, 85, 86], [45, 46, 64, 66, 86, 87], [46, 47, 65, 67, 87, 88], [47, 48, 66, 68, 88, 89], [48, 49, 67, 69, 89, 90], [49, 50, 68, 70, 90, 91], [50, 51, 69, 71, 91, 92], [51, 52, 70, 72, 92, 93], [52, 53, 71, 73, 93, 94], [53, 72, 74, 94, 95, 215], [73, 95, 215], [54, 76, 96], [54, 55, 75, 77, 96, 97], [55, 56, 76, 78, 97, 98], [56, 57, 77, 79, 98, 99], [57, 58, 78, 80, 99, 100], [58, 59, 79, 81, 100, 101], [59, 60, 80, 82, 101, 102], [60, 61, 81, 83, 102, 103], [61, 62, 82, 84, 103, 104], [62, 63, 83, 85, 104, 105], [63, 64, 84, 86, 105, 106], [64, 65, 85, 87, 106, 107], [65, 66, 86, 88, 107, 108], [66, 67, 87, 89, 108, 109], [67, 68, 88, 90, 109, 110], [68, 69, 89, 91, 110, 111], [69, 70, 90, 92, 111, 112], [70, 71, 91, 93, 112, 113], [71, 72, 92, 94, 113, 114], [72, 73, 93, 95, 114, 115], [73, 74, 94, 115, 116], [75, 76, 97, 117, 118], [76, 77, 96, 98, 118, 119], [77, 78, 97, 99, 119, 120], [78, 79, 98, 100, 120, 121], [79, 80, 99, 101, 121, 122], [80, 81, 100, 102, 122, 123], [81, 82, 101, 103, 123, 124], [82, 83, 102, 104, 124, 125], [83, 84, 103, 105, 125, 126], [84, 85, 104, 106, 126, 127], [85, 86, 105, 107, 127, 128], [86, 87, 106, 108, 128, 129], [87, 88, 107, 109, 129, 130], [88, 89, 108, 110, 130, 131], [89, 90, 109, 111, 131, 132], [90, 91, 110, 112, 132, 133], [91, 92, 111, 113, 133, 134], [92, 93, 112, 114, 134, 135], [93, 94, 113, 115, 135, 136], [94, 95, 114, 116, 136, 137], [95, 115, 137], [96, 118, 138], [96, 97, 117, 119, 138, 139], [97, 98, 118, 120, 139, 140], [98, 99, 119, 121, 140, 141], [99, 100, 120, 122, 141, 142], [100, 101, 121, 123, 142, 143], [101, 102, 122, 124, 143, 144], [102, 103, 123, 125, 144, 145], [103, 104, 124, 126, 145, 146], [104, 105, 125, 127, 146, 147], [105, 106, 126, 128, 147, 148], [106, 107, 127, 129, 148, 149], [107, 108, 128, 130, 149, 150], [108, 109, 129, 131, 150, 151], [109, 110, 130, 132, 151, 152], [110, 111, 131, 133, 152, 153], [111, 112, 132, 134, 153, 154], [112, 113, 133, 135, 154, 155], [113, 114, 134, 136, 155, 156], [114, 115, 135, 137, 156, 157], [115, 116, 136, 157, 216], [117, 118, 139, 158, 217], [118, 119, 138, 140, 158, 159], [119, 120, 139, 141, 159, 160], [120, 121, 140, 142, 160, 161], [121, 122, 141, 143, 161, 162], [122, 123, 142, 144, 162, 163], [123, 124, 143, 145, 163, 164], [124, 125, 144, 146, 164, 165], [125, 126, 145, 147, 165, 166], [126, 127, 146, 148, 166, 167], [127, 128, 147, 149, 167, 168], [128, 129, 148, 150, 168, 169], [129, 130, 149, 151, 169, 170], [130, 131, 150, 152, 170, 171], [131, 132, 151, 153, 171, 172], [132, 133, 152, 154, 172, 173], [133, 134, 153, 155, 173, 174], [134, 135, 154, 156, 174, 175], [135, 136, 155, 157, 175, 218], [136, 137, 156, 216, 218], [138, 139, 159, 217, 219], [139, 140, 158, 160, 176, 219], [140, 141, 159, 161, 176, 177], [141, 142, 160, 162, 177, 178], [142, 143, 161, 163, 178, 179], [143, 144, 162, 164, 179, 180], [144, 145, 163, 165, 180, 181], [145, 146, 164, 166, 181, 182], [146, 147, 165, 167, 182, 183], [147, 148, 166, 168, 183, 184], [148, 149, 167, 169, 184, 185], [149, 150, 168, 170, 185, 186], [150, 151, 169, 171, 186, 187], [151, 152, 170, 172, 187, 188], [152, 153, 171, 173, 188, 189], [153, 154, 172, 174, 189, 190], [154, 155, 173, 175, 190, 191], [155, 156, 174, 191, 218, 220], [159, 160, 177, 219, 223, 224], [160, 161, 176, 178, 224, 225], [161, 162, 177, 179, 225, 226], [162, 163, 178, 180, 226, 227], [163, 164, 179, 181, 227, 228], [164, 165, 180, 182, 228, 229], [165, 166, 181, 183, 229, 230], [166, 167, 182, 184, 230, 231], [167, 168, 183, 185, 231, 232], [168, 169, 184, 186, 232, 233], [169, 170, 185, 187, 233, 234], [170, 171, 186, 188, 234, 235], [171, 172, 187, 189, 235, 236], [172, 173, 188, 190, 236, 237], [173, 174, 189, 191, 237, 238], [174, 175, 190, 220, 238, 239], [0, 193, 210, 240, 241, 242], [0, 1, 192, 194, 242, 243], [1, 2, 193, 195, 243, 244], [2, 3, 194, 196, 244, 245], [3, 4, 195, 197, 245, 246], [4, 5, 196, 198, 246, 247], [5, 6, 197, 199, 247, 248], [6, 7, 198, 200, 248, 249], [7, 8, 199, 201, 249, 250], [8, 9, 200, 202, 250, 251], [9, 10, 201, 203, 251, 252], [10, 11, 202, 204, 252, 253], [11, 12, 203, 205, 253, 254], [12, 13, 204, 206, 254, 255], [13, 14, 205, 207, 255, 256], [14, 15, 206, 208, 256, 257], [15, 207, 209, 211, 257, 258], [208, 211, 212, 258, 259], [0, 16, 192, 213, 240], [15, 32, 33, 208, 209, 212], [33, 209, 211, 214], [16, 34, 35, 210], [33, 53, 212, 215], [53, 73, 74, 214], [137, 157], [138, 158], [156, 157, 175, 220, 221], [158, 159, 176, 222, 223], [175, 191, 218, 221, 239, 279], [218, 220, 279], [219, 223, 260, 261], [176, 219, 222, 224, 261, 262], [176, 177, 223, 225, 262, 263], [177, 178, 224, 226, 263, 264], [178, 179, 225, 227, 264, 265], [179, 180, 226, 228, 265, 266], [180, 181, 227, 229, 266, 267], [181, 182, 228, 230, 267, 268], [182, 183, 229, 231, 268, 269], [183, 184, 230, 232, 269, 270], [184, 185, 231, 233, 270, 271], [185, 186, 232, 234, 271, 272], [186, 187, 233, 235, 272, 273], [187, 188, 234, 236, 273, 274], [188, 189, 235, 237, 274, 275], [189, 190, 236, 238, 275, 276], [190, 191, 237, 239, 276, 277], [191, 220, 238, 277, 278, 279], [192, 210, 241], [192, 240, 242], [192, 193, 241, 243], [193, 194, 242, 244], [194, 195, 243, 245], [195, 196, 244, 246], [196, 197, 245, 247], [197, 198, 246, 248], [198, 199, 247, 249], [199, 200, 248, 250], [200, 201, 249, 251], [201, 202, 250, 252], [202, 203, 251, 253], [203, 204, 252, 254], [204, 205, 253, 255], [205, 206, 254, 256], [206, 207, 255, 257], [207, 208, 256, 258], [208, 209, 257, 259], [209, 258], [222, 261], [222, 223, 260, 262], [223, 224, 261, 263], [224, 225, 262, 264], [225, 226, 263, 265], [226, 227, 264, 266], [227, 228, 265, 267], [228, 229, 266, 268], [229, 230, 267, 269], [230, 231, 268, 270], [231, 232, 269, 271], [232, 233, 270, 272], [233, 234, 271, 273], [234, 235, 272, 274], [235, 236, 273, 275], [236, 237, 274, 276], [237, 238, 275, 277], [238, 239, 276, 278], [239, 277, 279], [220, 221, 239, 278]], "stars": [195, 85, 276], "bases": [76, 115], "bonus": {"22": 0, "47": 1, "147": 2, "270": 3}};
+const rand=n=>crypto.getRandomValues(new Uint32Array(1))[0]%n
+class Rule extends Error{}
+function check(ok,msg='当前操作无效'){if(!ok)throw new Rule(msg)}
+function decodeMap(doc,grid){
+ if(!doc||typeof doc.name!=='string'||!doc.name.trim()||doc.name.length>32||!Array.isArray(doc.tiles)||doc.tiles.length!==grid.cells.length)throw Error('地图格式或名称无效')
+ const cells=[],terrain=[],stars=[],bases=[-1,-1],bonus={},spawn=[],idx=new Map()
+ doc.tiles.forEach((tile,key)=>{
+  if(tile===null)return
+  if(!Array.isArray(tile)||tile.length!==2||!tile.every(Number.isInteger))throw Error('地块格式错误')
+  const [t,o]=tile,k=cells.length
+  if(t<0||t>3||o<0||o>19||t===3&&o)throw Error('高山上不能放置建筑或部队')
+  idx.set(key,k);cells.push(grid.cells[key]);terrain.push(o>0&&o<=7?4:t)
+  if(o>0&&o<5)bonus[k]=o-1
+  if(o===5||o===6){
+   if(bases[o-5]>=0)throw Error('每方只能有一个大本营')
+   bases[o-5]=k
+  }
+  if(o===7)stars.push(k)
+  if(o>=8)spawn.push([k,Math.floor((o-8)/6),(o-8)%6])
+ })
+ if(bases.includes(-1))throw Error('请放置蓝方和红方大本营')
+ if(![0,1].every(p=>spawn.some(a=>a[1]===p)))throw Error('双方至少各部署一支部队')
+ const adj=Array.from(idx.keys(),i=>grid.adj[i].filter(j=>idx.has(j)).map(j=>idx.get(j)))
+ return {map:{cells,terrain,stars,bases,bonus,adj},spawn}
+}
+
+function rules({map,spawn}){
+const {cells,terrain,adj,stars,bases,bonus}=map
+const ids=cells.map((_,k)=>k),forts=[...stars,...Object.keys(bonus).map(Number)]
+function distance(i,j){
+ const cube=([x,y])=>[x-(y>>1),y,-x+(y>>1)-y]
+ const b=cube(cells[j])
+ return Math.max(...cube(cells[i]).map((v,k)=>Math.abs(v-b[k])))
+}
+const buildings=new Set([...forts,...bases])
+const zones=bases.map(b=>ids.filter(k=>distance(k,b)<=6))
+function shuffle(a){for(let n=a.length;n>1;n--){let j=rand(n);[a[n-1],a[j]]=[a[j],a[n-1]]}return a}
+function take(r){
+ if(!r.deck?.length)r.deck=shuffle([4,3,2,4,5,4,2,4,2].flatMap((n,c)=>Array(n).fill(c)))
+ return r.deck.pop()
+}
+function draw(r){let h=r.h[r.turn];if(h.length<r.caps[r.turn])h.push(take(r))}
+function setup(r){
+ Object.assign(r,{deck:[],caps:[4,4],rerolled:false,u:{},turn:0,n:1,h:[[],[]],log:['行动开始'],win:'',ap:3,freeOpen:true,grants:[],scans:[],events:[],seq:0,due:0,pending:null})
+ if(spawn){
+  for(const [i,p,type] of spawn)r.u[i]={p,t:type===5?0:type,para:type===5,h:[10,5,3,2,3,5][type],o:false,m:false,a:false,b:0}
+  draw(r);return
+ }
+ bases.forEach((b,p)=>{
+  let ts=shuffle([0,0,0,0,0,1,1,1,2,2,3,4])
+  for(let i of ids.filter(k=>terrain[k]!==3&&!buildings.has(k)).sort((a,c)=>distance(a,b)-distance(c,b)).slice(0,12)){
+   let t=ts.pop();r.u[i]={p,t,h:[10,5,3,2,3][t],o:false,m:false,a:false,b:0}
+  }
+ });draw(r)
+}
+const held=(r,k)=>r.u[k]?.o&&(forts.includes(k)||k===bases[1-r.u[k].p])&&r.u[k].t!==3
+function mobility(v,i){
+ const t=v.t
+ return v.o?[2,2,3,5,4][t]+Number(t<2&&!!v.level)+[[0,1,-1,0,0],[0,1,-1,0,0],[1,-1,0,0,0],[0,0,0,0,0],[0,0,0,0,0]][t][terrain[i]]+v.b:3
+}
+const sight=(v,i)=>!v.o?3:v.t===4?6:mobility(v,i)
+const permanent=new Set([...forts,...bases,...ids.filter(k=>terrain[k]===3)])
+function reconLine(cells,j,angle){
+ const a=angle*Math.PI/12,dx=Math.cos(a),dy=Math.sin(a)
+ const [x,y]=cells[j],band=[]
+ cells.forEach(([u,v],k)=>{
+  const X=(u-x+((v&1)-(y&1))*.5)*Math.sqrt(3),Y=(v-y)*1.5
+  if(Math.abs(X*dy-Y*dx)<=Math.sqrt(3)+1e-7)band.push({k,d:X*dx+Y*dy})
+ })
+ band.sort((a,b)=>a.d-b.d)
+ return {band,dx,dy,start:band[0].d-1.7,end:band.at(-1).d+1.7}
+}
+function visible(r,p){
+ const seen=new Set(permanent)
+ for(const [key,v] of Object.entries(r.u)){
+  if(v.p!==p)continue
+  const i=+key,radius=sight(v,i)
+  for(const k of ids)if(distance(i,k)<=radius)seen.add(k)
+ }
+ for(const scan of r.scans||[])if(scan.side===p)for(const k of scan.keys)seen.add(k)
+ return seen
+}
+function fogView(s,r,p){
+ const seen=visible(r,p)
+ s.terrain=terrain.map((t,k)=>seen.has(k)?t:-1)
+ s.dropZone=ids.filter(k=>distance(k,bases[p])>15&&!permanent.has(k)&&r.u[k]?.p!==p)
+ for(const key of Object.keys(s.u)){
+  const k=+key,v=s.u[k]
+  if(!seen.has(k)){delete s.u[k];continue}
+  if(v.p===p){
+   v.sight=sight(v,k)
+   if(!v.o)v.vision=ids.filter(j=>distance(k,j)<=v.sight)
+   if(!v.o||v.tracks)v.attack=[]
+   v.attack=v.attack.filter(j=>seen.has(j))
+  }
+ }
+ const e=s.pending
+ if(e?.kind==='fight'&&!seen.has(e.i))s.pending={...e,i:null,units:[-1,e.units[1]]}
+ s.scanTurns=(r.scans||[]).filter(g=>g.side===p).map(g=>g.until-r.n+Number(p===1&&r.turn===0))
+ s.events=r.events.map(({views,...ev})=>{
+  if(ev.arrival){
+   ev.elapsed=Math.min(3400,Math.max(0,Date.now()-ev.started))
+   if(ev.elapsed>=3400)return {id:ev.id,hits:[]}
+  }
+  if(ev.recon&&ev.id===r.seq)ev.elapsed=Math.min(5000,Math.max(0,Date.now()+5000-r.due))
+  const allowed=k=>seen.has(k)&&views?.[p].includes(k)
+  const hits=ev.hits.filter(h=>allowed(h.k)||h.v.p===p)
+  if(ev.path&&ev.mover!==p&&ev.path.some(k=>!allowed(k))||ev.drop!=null&&ev.side!==p&&!allowed(ev.drop)||ev.grant&&!allowed(ev.grant.k))return {id:ev.id,hits}
+  if(ev.promotion!=null&&!allowed(ev.promotion))return {id:ev.id,hits:[]}
+  if(ev.planes&&ev.side!==p)ev.planes=ev.planes.filter(allowed)
+  if(ev.grant)ev.grant={...ev.grant,more:!!ev.grant.more&&r.grants.some(a=>seen.has(a.k))}
+  if(ev.air&&ev.air.side!==p&&!allowed(ev.air.target))delete ev.air
+  if(ev.intercept!=null&&ev.side===p&&!allowed(ev.intercept))ev.intercept=-1
+  return {...ev,hits}
+ })
+}
+function routes(r,i){
+ const v=r.u[i],t=v.t,paths={}
+ if(v.tracks||held(r,i)||!r.ap||v.a||v.m)return paths
+ let n=mobility(v,i)
+ let queue=[[i]],seen=new Set([i])
+ for(let path of queue){
+  if(path.length>n)continue
+  for(let j of adj[path.at(-1)]){
+   if(seen.has(j)||terrain[j]===3)continue
+   seen.add(j)
+   let blocked=buildings.has(j)||r.u[j]
+   if(blocked&&!(v.o&&t===3))continue
+   let next=[...path,j];queue.push(next);if(!blocked)paths[j]=next
+  }
+ }
+ return paths
+}
+function event(r,e){
+ const keys=[e.promotion,...(e.planes||[]),...(e.path||[]),...(e.hits||[]).map(h=>h.k),e.drop,e.intercept,e.grant?.k,e.air?.target]
+ const views=[0,1].map(p=>{const seen=visible(r,p);return keys.filter(k=>seen.has(k))})
+ r.events.push({id:++r.seq,hits:[],...e,views});r.events=r.events.slice(-16)
+}
+function capture(r,i){
+ if(bases.includes(i)||!held(r,i))return
+ let p=r.u[i].p
+ if(stars.includes(i)){event(r,{flag:i,side:p});r.due+=2600;return}
+ let b=bonus[i]
+ if(b>=2){
+  r.due=Math.max(Date.now(),r.due)
+  if(b===2){
+   const [x,y]=cells[bases[p]],[X,Y]=cells[bases[1-p]]
+   const axis=Number(Math.abs(Y-y)>Math.abs(X-x)),dir=[X,Y][axis]>[x,y][axis]?1:-1
+   const planes=shuffle(ids.filter(k=>!permanent.has(k)&&!r.u[k])).sort((a,b)=>dir*(cells[a][axis]-cells[b][axis])).slice(0,2)
+   for(const k of planes)r.u[k]={p,t:3,h:2,o:true,m:false,a:false,b:0}
+   event(r,{planes,side:p});r.due+=3400*planes.length
+  }else{
+   r.h[p].push(3);event(r,{radar:++r.caps[p],side:p});r.due+=3000
+  }
+  r.log.unshift('占领'+(b===2?'空军指挥部':'空军雷达站'));return
+ }
+ const targets=ids.filter(k=>r.u[k]?.o&&r.u[k].p===p&&[[0,1],[2]][b].includes(r.u[k].t)).sort((a,c)=>distance(i,a)-distance(i,c))
+ if(!targets.length)event(r,{occupied:i})
+ targets.forEach((k,n)=>r.grants.push({k,site:i,amount:[3,1,1,0][b],reveal:b===3,number:n+1,total:targets.length}))
+ r.log.unshift('占领'+['兵工厂','坦克工厂','空军指挥部','空军雷达站'][b])
+}
+function advance(r,now){
+ if(r.casting&&now>=r.casting.until){
+  const {p,op}=r.casting;delete r.casting;applyAction(r,p,op);return true
+ }
+ if(!r.grants?.length||now<r.due)return false
+ const g=r.grants.shift(),v=r.u[g.k];v.h+=g.amount;v.o=true
+ if(g.reveal)capture(r,g.k)
+ event(r,{grant:{...g,more:!!r.grants.length}})
+ r.due=now+(g.reveal?2700:2150)+(g.number===1?800:0)
+ return true
+}
+function damage(r,targets,n,air){
+ let hits=[]
+ for(let k of targets){
+  let v=r.u[k]
+  if(!v?.o||air&&(v.t===3||buildings.has(k))||!n)continue
+  hits.push({k,v:{...v},left:Math.max(0,v.h-n)})
+  if((v.h-=n)<=0)delete r.u[k]
+ }
+ if(hits.length||air)event(r,{hits,air})
+}
+function strike(r,c,j){
+ let duration=c===1?5000:5600
+ const seen=visible(r,r.turn)
+ damage(r,c===1?[j]:[j,...adj[j].filter(k=>seen.has(k))],c===1?3:2,{card:c,target:j,side:r.turn,duration})
+ r.due=Date.now()+duration
+}
+const dropZone=(r,p)=>ids.filter(k=>distance(k,bases[p])>15&&terrain[k]!==3&&!forts.includes(k)&&!bases.includes(k)&&!r.u[k])
+function strikeZone(r,p){
+ const scouts=ids.filter(k=>r.u[k]?.p===p&&r.u[k].o&&r.u[k].t===4)
+ return ids.filter(k=>zones[p].includes(k)||scouts.some(i=>distance(i,k)<=4))
+}
+const deployable=(r,p)=>adj[bases[p]].filter(k=>!permanent.has(k)&&!r.u[k])
+function act(r,p,d){
+ if(r.prep){
+  const list=d.j
+  check(d.a==='configure'&&!r.prep[p],'请等待双方配置完成')
+  check(Array.isArray(list)&&list.length<=6&&list.every(t=>Number.isInteger(t)&&t>=0&&t<5),'最多配置 6 支待命部队')
+  check(list.reduce((n,t)=>n+[1,2,4,3,2][t],0)<=10,'配置点数不足')
+  r.prep[p]=list
+  if(r.prep.every(Boolean)){
+   r.reserve=r.prep;delete r.prep;setup(r)
+   r.due=Date.now()+1700
+  }
+  return
+ }
+ check(!r.casting,'技能正在展示')
+ if(d.a==='card'||d.a==='block'){
+  const op={a:d.a,i:d.i,j:d.j,c:d.c,angle:d.angle}
+  // Validate without exposing the result until the announcement ends.
+  applyAction(structuredClone(r),p,op)
+  const skill=d.a==='block'?2:r.h[p][d.c]
+  event(r,{skill,side:p})
+  r.casting={p,op,until:Date.now()+3000}
+  return
+ }
+ applyAction(r,p,d)
+}
+function applyAction(r,p,d){
+ let {a,i,j,c:slot}=d
+ if(a==='ready'){check(!r.u&&p===1);r.ready=!r.ready;return}
+ if(a==='start'){check(!r.u&&!p&&r.ready,'等待玩家2准备');r.prep=[null,null];return}
+ if(a==='again'){check(!p&&r.win);delete r.u;r.ready=false;r.grants=[];return}
+ check(r.u&&!r.win)
+ check(!r.grants.length&&Date.now()>=r.due,'动画结算中，请稍候')
+ const u=r.u,h=r.h[p],e=r.pending
+ if(e){
+  if(e.kind==='escort'){
+   check(p!==r.turn&&['block','pass'].includes(a))
+   if(a==='block'){check(h.includes(2));event(r,{intercept:e.j,side:p});r.due=Date.now()+6000;h.splice(h.indexOf(2),1);r.log.unshift('战机护航 · 已抵消')}else strike(r,e.card,e.j)
+  }else{
+   check(p===r.turn&&a==='next'&&d.stage===e.stage)
+   if(e.stage===1){
+    e.notes=[];e.scores=[]
+    e.dice=e.units.map((t,n)=>{
+     const z=e.units[1-n],f=terrain[n?e.j:e.i],forest=t===2&&f===1
+     const rolls=Array.from({length:[1,z===2?2:1,3,2,1][t]-Number(forest)},()=>1+rand(6))
+     const [mod,note]=t===2&&f===0?[2,'平原 +2']:t===1&&z===2?[3,'反坦克 +3 · 断履 2 回合']:!n&&t===3&&z<2?[3,'战机 +3']:!n&&t===1&&z===3?[-2,'对战机 −2']:[0,forest?'森林 −1 骰':'无修正']
+     const level=e.levels?.[n]||0
+     e.notes.push(level?(note==='无修正'?'':note+' · ')+'星级 +'+level:note)
+     e.scores.push(Math.max(0,rolls.reduce((a,b)=>a+b)+mod+level))
+     return rolls
+    })
+   }
+   if(e.stage<3){e.stage++;return}
+   if(e.units.includes(1)&&e.units.includes(2)){
+    const tank=u[e.units[0]===2?e.i:e.j]
+    tank.tracks=2+Number(tank.p===p)
+   }
+   let [x,y]=e.scores;damage(r,[x>y?e.j:e.i],Math.abs(x-y));r.log.unshift('攻 '+x+' 对 守 '+y+' · 损失 '+Math.abs(x-y))
+   const [loser,winner]=x>y?[e.j,e.i]:[e.i,e.j],v=u[winner]
+   if(!u[loser]&&v.t!==4&&(v.level||0)<3){
+    v.level=(v.level||0)+1
+    event(r,{promotion:winner,side:v.p});r.due=Date.now()+4600
+    r.log.unshift('玩家 '+(v.p+1)+' 部队晋升 '+'★'.repeat(v.level))
+   }
+  }
+  r.pending=null;return
+ }
+ check(p===r.turn,'请等待你的回合')
+ if(a==='deploy'){
+  const list=r.reserve?.[p],t=list?.[slot]
+  check(Number.isInteger(slot)&&Number.isInteger(t),'请选择待命部队')
+  check(r.ap>0,'部署需要 1 行动点')
+  check(deployable(r,p).includes(j),'请选择己方大本营相邻的可通行空格')
+  u[j]={p,t,h:[10,5,3,2,3][t],o:true,m:false,a:false,b:0}
+  list[slot]=null;r.ap--
+  event(r,{arrival:{k:j,t,p,h:u[j].h},started:Date.now()})
+  r.due=Date.now()+3400;return
+ }
+ if(a==='reroll'){
+  check(!r.rerolled&&Number.isInteger(j)&&j>=0&&j<h.length,'本回合不能再换牌')
+  h[j]=take(r);r.rerolled=true;return
+ }
+ if(a==='discard'){
+  check(r.ap>0,'弃牌需要 1 点行动点')
+  check(d.confirm===true&&Number.isInteger(j)&&j>=0&&j<h.length,'请确认要弃掉的手牌')
+  h.splice(j,1);r.ap--;r.log.unshift('玩家 '+(p+1)+' 弃掉一张手牌');return
+ }
+ if(a==='end'){
+  if(p){
+   let wins=[0,1].filter(q=>stars.length&&stars.every(k=>u[k]?.p===q)||u[bases[1-q]]?.p===q||!Object.values(u).some(v=>v.p!==q))
+   if(wins.length){r.win=wins.length===2?'平局':'玩家 '+(wins[0]+1)+' 获胜';return}
+   r.n++
+  }
+  for(let v of Object.values(u))Object.assign(v,{fresh:false,m:false,a:false,b:0})
+  for(const v of Object.values(u))if(v.p===p&&v.tracks)v.tracks--
+  r.rerolled=false;r.ap=3;r.freeOpen=true;r.turn=1-p
+  r.scans=(r.scans||[]).filter(g=>g.side!==r.turn||g.until>r.n)
+  draw(r);return
+ }
+ if(a==='go'&&u[i]?.p===p&&u[i].fresh)throw new Rule('伞兵落地回合无法进行任何操作。需要等到下一回合。')
+ check(ids.includes(j))
+ check(a==='card'&&[7,8].includes(h[slot])||visible(r,p).has(j),'目标位于战争迷雾中')
+ let w=u[j]
+ if(a==='card'){
+  check(Number.isInteger(slot)&&slot>=0&&slot<h.length)
+  let c=h[slot]
+  check(![1,3,6].includes(c)||!buildings.has(j),'该指挥卡不能选择建筑或战略要地')
+  if(c===1||c===3){
+   check(strikeZone(r,p).includes(j),'目标须在己方大本营 6 格或明棋侦察兵 4 格内')
+   if(c===1)check(w?.o&&w.t!==3&&w.p!==p&&!held(r,j),'请选择未驻防的敌方地面明棋')
+   if(r.h[1-p].includes(2)){
+    const seen=visible(r,p)
+    r.pending={kind:'escort',card:c,j,area:c===1?[j]:[j,...adj[j].filter(k=>!buildings.has(k)&&seen.has(k))]}
+    r.due=Date.now()+1500
+   }
+   else strike(r,c,j)
+  }else if(c===8){
+   const angle=d.angle
+   check(Number.isInteger(angle)&&angle>=0&&angle<24,'侦察角度无效')
+   const keys=reconLine(cells,j,angle).band.map(e=>e.k)
+   ;(r.scans??=[]).push({side:p,until:r.n+3,keys})
+   event(r,{side:p,recon:{j,angle}})
+   r.due=Date.now()+5000
+  }else if(c===7){
+   check(distance(j,bases[p])>15&&!permanent.has(j)&&w?.p!==p,'请选择距己方大本营至少 16 格的可通行地块')
+   if(w){event(r,{drop:j,side:p,shot:true});r.due=Date.now()+3500}
+   else{
+   u[j]={p,t:0,para:true,fresh:true,h:5,o:true,m:true,a:true,b:0}
+   event(r,{drop:j,side:p});r.due=Date.now()+3500}
+  }else if(c===6){check(w&&!w.o&&w.p!==p,'请选择敌方暗棋');w.o=true;capture(r,j);event(r,{grant:{card:6,reveal:true,k:j,amount:0}});r.due=Date.now()+3200}
+  else{
+   check(w?.o&&w.p===p,'请选择己方明棋')
+   if(c===0&&!held(r,j)&&!w.m&&!w.a)w.b+=2
+   else if(c===4&&held(r,j))throw new Rule('部队动员不能用于驻军')
+   else if(c===4&&w.t<2||c===5&&w.t===2){
+    let amount=c===4?3:1
+    w.h+=amount;event(r,{grant:{k:j,card:c,amount}});r.due=Date.now()+2200
+   }
+   else throw new Rule('该部队不符合卡牌条件')
+  }
+  h.splice(slot,1);r.log.unshift('使用'+['加强行军','精准打击','','地毯轰炸','部队动员','载具修理','定向侦察','空降伞兵','飞机侦察'][c]);return
+ }
+ check(ids.includes(i)&&u[i]?.p===p,'请选择己方部队')
+ let v=u[i]
+ if(a==='open'){
+  check(!v.o&&!v.m,'已翻开或本回合已移动')
+  if(!r.freeOpen){check(r.ap&&d.confirm===true,'请确认消耗 1 行动点');r.ap--}
+  r.freeOpen=false;v.o=true;capture(r,i);return
+ }
+ check(!v.fresh,'伞兵落地回合无法进行任何操作。需要等到下一回合。')
+ check(!v.tracks,'断履期间无法移动或主动进攻')
+ check(!w||v.o,'暗棋不能主动攻击')
+ check(!held(r,i),'驻军只能原地防守');check(r.ap,'行动点已用完')
+ if(!w){
+  check(j!==bases[p],'己方大本营不能驻扎，请在周围部署')
+  check(!v.m,'本回合已移动');check(!v.a,'攻击后不能移动')
+  let path
+  if(a==='occupy'){
+   check(adj[i].includes(j)&&v.o&&v.t!==3&&(forts.includes(j)||j===bases[1-p]),'请在相邻格使用地面明棋占领')
+   path=[i,j]
+  }else{check(a==='go');path=routes(r,i)[j];check(path,'超过移动范围或路径被阻挡')}
+  r.ap--;u[j]=v;delete u[i];v.m=true;event(r,{path,mover:p});r.due=Date.now()+1000;capture(r,j);return
+ }
+ check(a==='go'&&w.p!==p&&distance(i,j)<=(v.t===4?4:1),v.t===4?'侦察兵攻击距离为 1–4 格':'只能攻击相邻敌军');check(!v.a,'本回合已攻击')
+ const reveal=!w.o
+ r.ap--;w.o=v.a=true
+ r.pending={kind:'fight',stage:1,i,j,units:[v.t,w.t],levels:[v.level||0,w.level||0],reveal}
+ r.due=Date.now()+(reveal?4000:2500)
+}
+function state(r,p,s){
+  if(r.u){
+   const u={}
+   for(const k of Object.keys(r.u).map(Number)){
+    const v=r.u[k]
+    u[k]=v.p===p?{...v,reach:Object.keys(routes(r,k)).map(Number),adj:adj[k],attack:v.t===4?ids.filter(j=>r.u[j]&&j!==k&&distance(k,j)<=4):adj[k]}:v.o?v:{p:v.p,o:false}
+   }
+   Object.assign(s,map,{cap:r.caps[p],remaining:r.deck?.length||0,rerolled:!!r.rerolled,u,turn:r.turn,n:r.n,ap:r.ap,win:r.win,freeOpen:r.freeOpen,pending:r.pending,hand:r.h[p],events:r.events,log:r.log.slice(0,4),guards:[...buildings].filter(k=>held(r,k)),zone:strikeZone(r,p),reserve:r.reserve?.[p]||[],deploy:deployable(r,p)})
+   fogView(s,r,p)
+  }
+}
+return {act,advance,state}
+}
+const original=rules({map})
+async function game(db,d){
+ const a=d.a||'',create=a==='create',now=Date.now()
+ const code=create?rand(16777216).toString(16).toUpperCase().padStart(6,'0'):d.code
+ check(typeof code==='string'&&/^[A-F0-9]{6}$/.test(code),'请输入六位房间码')
+ for(let retry=0;retry<4;retry++){
+  const row=create?null:await db.prepare('SELECT rev,state,updated FROM rooms WHERE code=?').bind(code).first()
+  check(create||row,'房间不存在，请核对房间码')
+  let r=create?{keys:[],times:[0,0],ready:false}:JSON.parse(row.state),rev=row?.rev||0
+  r.activeAt??=row?.updated??now
+  if(r.closed||now-r.activeAt>=300000){
+   if(!r.closed){
+    const res=await db.prepare('UPDATE rooms SET state=?,rev=rev+1,updated=? WHERE code=? AND rev=?').bind('{"closed":true}',now,code,rev).run()
+    if(!res.meta.changes)continue
+   }
+   throw new Rule('双方 5 分钟未操作，房间已自动关闭')
+  }
+  if(create&&d.custom)r.custom=d.custom
+  r.caps??=[4,4]
+  let engine=original
+  if(r.custom){
+   try{engine=rules(decodeMap(r.custom,map))}catch(e){throw new Rule(e.message)}
+  }
+  let p=r.keys.indexOf(d.key),changed=false
+  if(p<0){
+   check(create||a==='join','请重新加入房间');check(r.keys.length<2,'房间已满')
+   r.activeAt=now;p=r.keys.length;r.keys.push(crypto.randomUUID());changed=true
+  }
+  if(now-r.times[p]>12000){r.times[p]=now;changed=true}
+  const online=r.times.every(t=>now-t<60000)
+  if(!r.u&&r.ready&&now-r.times[1]>60000){r.ready=false;changed=true}
+  if(a&&!create&&a!=='join'){
+   check(online,'等待另一位玩家连接')
+   engine.act(r,p,d);changed=true
+  }
+  if(d.activity===true||a&&a!=='join'){r.activeAt=now;changed=true}
+  if(engine.advance(r,now))changed=true
+  if(changed){
+   if(r.log)r.log=r.log.slice(0,8)
+   let result=create?await db.prepare('INSERT OR IGNORE INTO rooms(code,rev,state,updated) VALUES(?,1,?,?)').bind(code,JSON.stringify(r),now).run():await db.prepare('UPDATE rooms SET state=?,rev=rev+1,updated=? WHERE code=? AND rev=?').bind(JSON.stringify(r),now,code,rev).run()
+   if(!result.meta.changes){check(!create,'请重新创建房间');continue}
+   rev++
+  }
+  const s={mapName:r.custom?.name||'北非战场',customMap:!!r.custom,p,code,key:r.keys[p],online,ready:r.ready,rev}
+  if(!a&&d.rev===rev)return {...s,same:true}
+  if(r.prep)s.prep={initial:r.custom?decodeMap(r.custom,map).spawn.filter(a=>a[1]===p).map(a=>a[2]):[0,0,0,0,0,1,1,1,2,2,3,4],mine:r.prep[p],other:!!r.prep[1-p]}
+  if(r.u)engine.state(r,p,s)
+  if(r.casting){s.casting=true;s.pending=null}
+  return s
+ }
+ throw new Rule('房间同步中，请重试')
+}
+
+ const prefix='ww2-v020:'+location.pathname+':'
+ const read=code=>JSON.parse(localStorage.getItem(prefix+code))
+ function write(code,state,updated,rev){
+  const current=read(code)
+  if((current?.rev||0)!==rev)return {meta:{changes:0}}
+  localStorage.setItem(prefix+code,JSON.stringify({state,updated,rev:rev+1}))
+  return {meta:{changes:1}}
+ }
+ const db={prepare:sql=>({bind:(...args)=>({
+  first:()=>read(args[0]),
+  run:()=>sql.startsWith('INSERT')?write(...args,0):write(args[2],args[0],args[1],args[3])
+ })})}
+ return async options=>{
+  try{
+   const d=JSON.parse(options.body)
+   return Response.json(await navigator.locks.request(prefix,()=>game(db,d)))
+  }catch(e){return Response.json({error:e instanceof Rule?e.message:'本机房间不可用，请检查浏览器存储权限'})}
+ }
+})()
+</script><script>
+const World=(()=>{
+const surface=document.createElement('canvas'),TAU=2*Math.PI,R=Math.sqrt(3)
+let sortie=null,flightBatch
+let walking=null,walker,banner,rise=0,incoming,focus=null,opacity=1,prior=null
+let gl,program,view,panX=0,panY=0,pitch=.92,scale=1,field,ctx,width,height,ox,oy
+let data=[],seed=1,base,props,units,cache='',over={},effects=[],frame
+const rand=()=>((seed=seed*16807%2147483647)/2147483647)
+const center=k=>{let [x,y]=s.cells[k];return [(x+(y%2)*.5-10.25)*R,(y-6.5)*1.5]}
+function init(){
+ gl=surface.getContext('webgl',{alpha:true,antialias:true,preserveDrawingBuffer:true})
+ if(!gl)throw Error('WebGL')
+ program=gl.createProgram()
+ function shader(t,src){
+  let sh=gl.createShader(t);gl.shaderSource(sh,src);gl.compileShader(sh)
+  if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh))
+  gl.attachShader(program,sh)
+ }
+ shader(gl.VERTEX_SHADER,`attribute vec3 xyz,rgb;uniform vec4 camera;uniform vec3 offset;uniform vec2 angle;uniform float shade;varying vec3 color;
+ void main(){vec3 q=xyz+offset-vec3(camera.xy,0.);
+ if(shade>0.){q.xy+=q.z*vec2(.39,.22);q.z=.009;}
+ gl_Position=vec4(q.x*camera.z,(q.z*angle.y-q.y*angle.x)*camera.w,-(q.y*angle.y+q.z*angle.x)*.028,1.);
+ color=shade>0.?vec3(.105,.12,.08):rgb;}`)
+ shader(gl.FRAGMENT_SHADER,'precision mediump float;varying vec3 color;void main(){gl_FragColor=vec4(color,1.);}')
+ gl.linkProgram(program);gl.useProgram(program);gl.enable(gl.DEPTH_TEST)
+ view=gl.getUniformLocation(program,'camera')
+}
+function batch(old){
+ let b=old||{buf:gl.createBuffer()};b.count=data.length/6
+ gl.bindBuffer(gl.ARRAY_BUFFER,b.buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data),gl.STATIC_DRAW);data=[];return b
+}
+function render(w,h,x,y,k,a,batches){
+ gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)
+ gl.uniform4f(view,x,y,2*k/w,2*k/h)
+ gl.uniform2f(gl.getUniformLocation(program,'angle'),Math.sin(a),Math.cos(a))
+ for(let b of batches){
+  gl.uniform3fv(gl.getUniformLocation(program,'offset'),b===walker?walking.shift:[0,0,0])
+  gl.bindBuffer(gl.ARRAY_BUFFER,b.buf)
+  for(let [name,offset] of [['xyz',0],['rgb',12]]){
+   let attr=gl.getAttribLocation(program,name);gl.enableVertexAttribArray(attr);gl.vertexAttribPointer(attr,3,gl.FLOAT,false,24,offset)
+  }
+  let sh=gl.getUniformLocation(program,'shade')
+  if(b===props||b===units){
+   gl.enable(gl.BLEND);gl.blendColor(0,0,0,.31);gl.blendFunc(gl.CONSTANT_ALPHA,gl.ONE_MINUS_CONSTANT_ALPHA)
+   gl.uniform1f(sh,1);gl.drawArrays(gl.TRIANGLES,0,b.count);gl.disable(gl.BLEND)
+  }
+  if(b===incoming){
+   if(opacity<=0)continue
+   // Depth prepass prevents overlapping faces from accumulating opacity.
+   gl.colorMask(false,false,false,false)
+   gl.drawArrays(gl.TRIANGLES,0,b.count)
+   gl.colorMask(true,true,true,true);gl.depthFunc(gl.EQUAL)
+   gl.enable(gl.BLEND);gl.blendColor(0,0,0,opacity);gl.blendFunc(gl.CONSTANT_ALPHA,gl.ONE_MINUS_CONSTANT_ALPHA)
+  }
+  gl.uniform1f(sh,0);gl.drawArrays(gl.TRIANGLES,0,b.count)
+  if(b===incoming){gl.disable(gl.BLEND);gl.depthFunc(gl.LESS)}
+ }
+}
+function tri(a,b,c,col,l=1){
+ let r=(col>>16)*l/255,g=((col>>8)&255)*l/255,v=(col&255)*l/255
+ for(let p of [a,b,c])data.push(p[0],p[1],p[2],r,g,v)
+}
+// Horizontal cross sections, vertical axis Z. Each facet receives directional light.
+function solid(x,y,z,w,d,h,col,n=8,top=1,rot=0,lean=0){
+ let lo=[],hi=[],square=n===4
+ for(let j=0;j<n;j++){
+  let a=TAU*j/n+(square?Math.PI/4:0),dx=Math.sin(a)*w*(square?Math.SQRT2:1),dy=Math.cos(a)*d*(square?Math.SQRT2:1)
+  let X=dx*Math.cos(rot)-dy*Math.sin(rot),Y=dy*Math.cos(rot)+dx*Math.sin(rot)
+  lo.push([x+X,y+Y,z]);hi.push([x+X*top+lean,y+Y*top,z+h])
+ }
+ for(let j=0;j<n;j++){
+  let k=(j+1)%n,A=lo[j],B=lo[k],C=hi[k],D=hi[j]
+  let light=.72+.21*Math.cos(TAU*(j+.5)/n+.95+rot+(square?Math.PI/4:0))+(1-top)*.1
+  if(h){tri(A,B,C,col,light);if(top)tri(A,C,D,col,light)}
+  if(top)tri([x+lean,y,z+h],C,D,col)
+ }
+}
+const box=(x,y,z,w,d,h,col,rot=0)=>solid(x,y,z,w,d,h,col,4,1,rot)
+let terrainKey=""
+function terrain(){
+ seed=3717
+ s.cells.forEach((_,k)=>{
+  let [x,y]=center(k),t=s.terrain[k],col=[0x9dae60,0x66834c,0xe8bf77,0x928364,0xb4a38a][t]
+  if(t===-2)return
+  if(t===-1){
+   solid(x,y,-.48,1.001,1.001,.473,0x10171a,6)
+   solid(x,y,-.007,.984,.984,.007,0x000000,6)
+   return
+  }
+  seed=(k+1)*3717
+  solid(x,y,-.48,.999,.999,.4,0x705139,6)
+  solid(x,y,-.08,.998,.998,.077,0x514833,6,.987)
+  for(let j=0;j<6;j++){
+   let a=j*TAU/6,b=a+TAU/6
+   tri([x,y,0],[x+.982*Math.sin(a),y+.982*Math.cos(a),0],[x+.982*Math.sin(b),y+.982*Math.cos(b),0],col,.94+rand()*.1)
+  }
+  if(t===4)return
+  for(let n=0;n<22;n++){
+   let a=rand()*TAU,r=.82*Math.sqrt(rand()),X=x+r*Math.sin(a),Y=y+r*Math.cos(a)
+   if(t===0||t===1){
+    for(let m=-1;m<=1;m++)tri([X-.019,Y,.004],[X+.019,Y,.004],[X+.041*m,Y-.02,.04+.07*rand()],m?0x839347:0xd2c566)
+   }else if(n<9)solid(X,Y,.001,.045,.032,.035,t===2?0xc49652:0x6b695a,5,.45)
+  }
+  if(t===2)for(let j=-1;j<=1;j++)solid(x+j*.046,y+j*.36,0,.56,.18,.12,0xf6ce84,9,.08,-.17,.19)
+ })
+ base=batch(base)
+}
+function scenery(k,w){
+ if(s.terrain[k]<0)return
+ let [x,y]=center(k),t=s.terrain[k],b=s.bonus[k],city=s.stars.includes(k)||s.bases.includes(k)
+ if(focus?.k===k&&!focus.intro&&(b!==undefined||city))y-=.62
+ seed=9751*(k+1)
+ if(s.bases.includes(k)){
+  let color=team[s.guards.includes(k)&&w?.p!=null?w.p:s.bases.indexOf(k)]
+  solid(x,y,0,.89,.89,.13,0x90876b,6)
+  box(x,y-.41,.13,.54,.21,.42,0xdcc598)
+  box(x,y-.41,.55,.59,.25,.09,color)
+  for(let a of [-.58,.58]){
+   box(x+a,y-.19,.13,.15,.19,.76,0xc6b388)
+   box(x+a,y-.19,.89,.18,.22,.1,color)
+   box(x+a,y+.008,.67,.11,.014,.09,0x303a39)
+   box(x+a,y+.22,.13,.07,.24,.17,0xac9575)
+  }
+  for(let a=-2;a<=2;a++)box(x+a*.17,y-.19,.34,.046,.015,.12,0x35454a)
+  box(x,y-.4,.63,.021,.021,.92,0x392d26)
+  box(x+.25,y-.4,1.19,.26,.03,.36,color)
+  box(x+.25,y-.36,1.38,.21,.01,.037,0xffedc4)
+ }else if(t===3){
+  for(let [a,d,h] of [[-.28,-.15,1.05],[.2,-.12,1.62],[-.13,.31,.86],[.45,.28,.6]]){
+   let r=h*.29+.12
+   solid(x+a,y+d,0,r,r,h*.7,0x988974,7,.38,.2,-.09)
+   solid(x+a-.09,y+d,h*.7,r*.38,r*.38,h*.3,h>1?0xfff6dc:0xc5af88,7,0,.2,.04)
+  }
+ }else if(city||b!==undefined){
+  for(let j=0;j<5;j++){
+   let X=x+(j%3-1)*.42,Y=y+(j<3?-.24:.22),h=.22+rand()*.3
+   box(X,Y,0,.18,.17,h,0xf3d39d)
+   solid(X,Y,h,.21,.2,.13,city?0xad5231:0x5d716d,4,.5)
+   for(let a of [-.08,.06])box(X+a,Y+.171,h*.45,.027,.008,.087,0x514133)
+  }
+  box(x+.48,y+.2,0,.025,.025,1.46,0x463424)
+  if(!focus?.flag||focus.k!==k)
+   box(x+.64,y+.2,1.12,.23,.03,.34,s.guards.includes(k)&&w?team[w.p]:city?0xffb934:0xe8e3cb)
+ }else if(t===1&&!w){
+  for(let j=0;j<(w?4:12);j++){
+   let a=j*2.4,r=w?.77:.74*Math.sqrt(rand()),X=x+r*Math.sin(a),Y=y+r*Math.cos(a),h=w?.33:.42+rand()*.52
+   solid(X+.065,Y+.05,.006,.17,.12,0,0x465a35)
+   solid(X,Y,0,.04,.04,h*.6,0x60482b,5)
+   for(let l=0;l<3;l++)solid(X,Y,h*(.15+l*.18),h*(.34-l*.052),h*(.34-l*.052),h*.5,[0x225a46,0x38794b,0x73a148][l],7,0)
+  }
+ }else if(!w&&t===0&&rand()<.26){
+  for(let j=-2;j<=2;j++)box(x+j*.17,y,.006,.074,.38,.025,j%2?0xbfaf53:0xd6bf67)
+ }
+}
+const team=[0x2179ba,0xc64432],iron=0x343a37
+// Rounded miniature, local coordinates point toward the opposing camp.
+function scout(x,y,z,r,p){
+ const olive=0x727c59,cloth=0x98a179,leather=0x544534,boot=0x352f29,skin=0xe9b282
+ const point=(a,b,c)=>[x+(p?-a:a)*r,y+b*r,z+c*r]
+ function oval(a,b,c,w,d,h,color,angle=0){
+  const cs=Math.cos(angle),sn=Math.sin(angle)
+  let last
+  for(let j=0;j<=7;j++){
+   let lat=Math.PI*(j/7-.5),row=[]
+   for(let n=0;n<=12;n++){
+    let u=w*Math.cos(lat)*Math.cos(n*TAU/12),v=h*Math.sin(lat)
+    row.push(point(a+u*cs-v*sn,b+d*Math.cos(lat)*Math.sin(n*TAU/12),c+u*sn+v*cs))
+    if(n&&j){
+     let l=.68+j*.05-.13*Math.sin(n*TAU/12)
+     tri(last[n-1],last[n],row[n],color,l);tri(last[n-1],row[n],row[n-1],color,l)
+    }
+   }
+   last=row
+  }
+ }
+ const pack=(a,b,c,w,d,h,col)=>box(...point(a,b,c),r*w,r*d,r*h,col)
+ oval(-.36,.1,.085,.21,.092,.08,olive)
+ oval(-.54,.1,.12,.075,.097,.12,boot,.3)
+ oval(-.19,.1,.22,.105,.105,.21,cloth,-.33)
+ oval(.03,-.095,.39,.245,.115,.119,cloth,.27)
+ oval(.26,-.1,.27,.095,.095,.214,olive,.22)
+ oval(.34,-.1,.069,.15,.105,.072,boot)
+ oval(-.09,0,.574,.189,.186,.295,olive,-.2)
+ oval(-.29,0,.61,.136,.206,.223,leather)
+ pack(-.33,0,.59,.096,.208,.15,cloth)
+ oval(-.317,0,.79,.09,.219,.078,olive)
+ for(let b of [-.12,.12])pack(-.34,b,.525,.102,.019,.29,leather)
+ for(let a of [-.2,-.094,.012])pack(a,.17,.415,.046,.041,.107,leather)
+ oval(.071,0,.9,.133,.139,.154,skin)
+ oval(.05,0,.997,.178,.17,.128,olive)
+ oval(.06,0,.969,.19,.183,.032,boot)
+ oval(.05,0,1.017,.175,.167,.034,team[p])
+ oval(.014,.155,.684,.091,.09,.16,cloth,.42)
+ oval(.108,.181,.635,.157,.069,.067,cloth,.62)
+ oval(.221,.16,.74,.059,.056,.057,skin)
+ oval(.25,-.09,.676,.211,.077,.081,cloth,.35)
+ oval(.438,0,.752,.061,.058,.06,skin)
+ pack(.242,.104,.766,.281,.045,.076,leather)
+ pack(.554,.104,.816,.404,.027,.043,0x232926)
+ pack(.352,.104,.855,.145,.035,.05,iron)
+ oval(.35,.103,.915,.176,.046,.047,0x222825)
+ oval(.52,.103,.915,.029,.049,.05,0x658582)
+}
+function piece(t,x,y,z,r,p,level=0){
+ if(t===4)return scout(x,y,z,r,p)
+ let color=team[p],khaki=t===1?0x77835a:0xd1a76d
+ const B=(a,b,c,w,d,h,col,angle=0)=>box(x+a*r,y+b*r,z+c*r,w*r,d*r,h*r,col,angle)
+ const S=(a,b,c,w,d,h,col,top=1)=>solid(x+a*r,y+b*r,z+c*r,w*r,d*r,h*r,col,9,top)
+ if(level&&t===2){
+  const dir=p?-1:1,sand=0xd3b781,green=0x72744b
+  for(const q of [-1,1]){
+   B(0,.34*q,.02,.64,.105,.24,0x383831)
+   for(let n=-3;n<=3;n++){
+    const a=n*.17
+    B(a,.453*q,.056,.065,.018,.14,sand)
+    B(a,.474*q,.09,.036,.01,.074,iron)
+    B(a,.34*q,.25,.072,.124,.035,0x514b39)
+   }
+   B(0,.35*q,.29,.66,.13,.038,sand)
+  }
+  B(0,0,.26,.57,.31,.21,sand)
+  B(-dir*.05,0,.48,.38,.275,.235,sand)
+  for(const q of [-1,1]){
+   for(let n=-1;n<=1;n++)B(n*.22,q*.279,.49,.051,.015,.21,n===0?green:0x80543a,.22)
+   B(-dir*.2,q*.294,.525,.062,.012,.094,color)
+  }
+  S(-dir*.19,0,.716,.14,.13,.085,green)
+  B(dir*.64,0,.548,.44,.04,.082,sand)
+  for(let n=0;n<4;n++)B(dir*(.44+n*.16),0,.545,.038,.043,.09,green)
+  B(dir*1.05,0,.526,.096,.068,.13,iron)
+  for(let n=0;n<level;n++)B(-.24+n*.12,0,.721,.032,.21,.014,0xf4cb66)
+  return
+ }
+ if(level&&t===3){
+  const dir=p?-1:1
+  for(const q of [-1,1]){
+   for(let n=0;n<8;n++){
+    const a=n/8,chord=.30*Math.sqrt(1-a*a)
+    B(dir*(.09-a*.16),q*(.07+.122*n),.55,chord,.068,.052,n%3===0?0x687477:0x687047)
+   }
+   for(const [radius,col,h] of [[.135,0x182f57,0],[.09,0xfaf1cd,.009],[.05,0xa12e1b,.018]])S(0,q*.68,.605+h,radius,radius,.008,col)
+   B(-dir*.65,q*.17,.58,.136,.19,.04,0x555f48,q*dir*.2)
+  }
+  B(0,0,.56,.73,.112,.18,0x576044)
+  B(dir*.25,0,.57,.41,.13,.19,0x596364)
+  B(-dir*.66,0,.69,.112,.032,.25,color)
+  S(.02,0,.738,.177,.102,.144,0x91b3bc,.52)
+  B(.02,0,.746,.016,.108,.138,iron)
+  B(dir*.744,0,.22,.018,.037,.87,iron)
+  B(dir*.795,0,.57,.082,.084,.15,0xb73923)
+  for(let n=0;n<level;n++)B(-dir*(.26+n*.083),0,.56,.022,.12,.19,0xf2d279)
+  return
+ }
+ if(level)khaki=t?0x7b8255:0xd5bb83
+ if(t<2){
+  for(let q of [-1,1]){
+   B(.117*q,.03,0,.08,.135,.117,0x493827)
+   B(.11*q,0,.105,.081,.09,.36,level?0x87592f:khaki)
+   if(level){
+    B(.11*q,0,.11,.085,.098,.16,0xc9b88c)
+    B(.13*q,.142,.52,.028,.036,.26,0x57442a)
+    B(.145*q,.172,.445,.069,.043,.097,0x655331)
+   }
+   B(.22*q,0,.49,.057,.1,.28,khaki)
+   B(.2*q,.12,.47,.061,.09,.113,0xe8b888)
+  }
+  S(0,0,.41,.218,.155,.39,khaki,.91)
+  B(0,-.152,.48,.16,.058,.27,0x635539)
+  B(0,.01,.476,.21,.15,.066,0x5c442d)
+  B(0,.15,.68,.194,.026,.078,color)
+  S(0,0,.78,.121,.125,.18,0xf1bd8e)
+  S(0,0,.917,.192,.181,.052,iron)
+  S(0,0,.965,.174,.16,.118,t?0x526249:0x90845b,.55)
+  if(level){
+   S(0,0,.932,.204,.193,.164,0x3d4934,.64)
+   B(0,-.188,.51,.186,.083,.282,0x566049)
+   for(let n=0;n<level;n++)B(0,.185,.68+n*.029,.065,.012,.016,0xffcf50)
+   if(!t){
+    B(-.23,.191,.04,.035,.038,.71,0x704428)
+    B(-.23,.191,.74,.019,.019,.28,iron)
+   }else{
+    B(-.23,-.21,.54,.043,.045,.53,0x383f29)
+    B(.24,-.21,.54,.043,.045,.53,0x383f29)
+   }
+  }
+  if(t){
+   // Stylized shoulder prop with contrasting bands and a flared silhouette.
+   const tube=(a,b,radius,endRadius,col)=>{
+    const ring=(u,n,rad)=>[x+u*r,y+(.035+Math.sin(n*TAU/10)*rad)*r,z+(.84+.21*u+Math.cos(n*TAU/10)*rad)*r]
+
+    for(let n=0;n<10;n++){
+     let A=ring(a,n,radius),B=ring(b,n,endRadius),C=ring(b,n+1,endRadius),D=ring(a,n+1,radius)
+     let light=.77+.22*Math.cos(n*TAU/10)
+     tri(A,B,C,col,light);tri(A,C,D,col,light)
+     tri(B,C,ring(b,0,0),0x232820)
+    }
+   }
+   tube(-.54,.51,.083,.083,0x303a30)
+   tube(-.62,-.43,.145,.085,0x586246)
+   tube(.37,.56,.09,.127,0x697651)
+   for(let u of [-.41,.32])tube(u,u+.044,.093,.093,0xeabd5d)
+   B(.24,.07,.59,.053,.06,.23,0x55442b)
+  }
+ }else if(t===2){
+  for(let q of [-1,1]){
+   B(0,q*.33,.04,.59,.105,.225,iron)
+   for(let j=-3;j<=3;j++)B(.162*j,q*.33,.266,.058,.107,.022,0x757566)
+  }
+  B(0,0,.19,.55,.284,.22,0x778052)
+  S(-.06,0,.4,.315,.26,.21,0xabb07a,.8)
+  S(-.1,0,.61,.122,.12,.05,color)
+  B(p?-.46:.46,0,.47,.46,.044,.087,iron)
+ }else{
+  B(0,0,.56,.22,.86,.08,color)
+  B(0,0,.6,.76,.113,.16,0xd7d2b9)
+  B(p?.59:-.59,0,.6,.114,.34,.05,0xb5b495)
+  B(p?.65:-.65,0,.7,.085,.035,.22,color)
+  S(0,0,.76,.211,.103,.12,0x324b56,.56)
+  for(let q of [-1,1])S(0,q*.69,.643,.079,.079,.01,0xffe7af)
+ }
+}
+function formation(k,w,added=false){
+ if(s.guards.includes(k)&&(focus?.k!==k||focus.intro))return
+ let [x,y]=center(k)
+ let factor=1
+ if(s.bases.includes(k)||s.stars.includes(k)||s.bonus[k]!==undefined){
+  factor=.66;y+=.34
+ }
+ if(added===!!(focus?.arrival&&focus.k===k)){
+ solid(x,y,.014,.746*factor,.746*factor,.116,team[w.p],24,.96)
+ solid(x,y,.13,.665*factor,.665*factor,.022,0x273837,24)
+ if(w.t==null||w.o===false){solid(x,y,.16,.42*factor,.42*factor,.4*factor,team[w.p],6,.87);return}
+ }
+ let count=w.h,cols=Math.min(count,w.t===1?3:w.t===0?5:2),rows=Math.ceil(count/cols)
+ let size=Math.min(w.t<2?.52:w.t===2?.43:.345,(w.t===1?.93:w.t===0?2.25:w.t===2?.91:.67)/cols,(w.t<2?1.08:w.t===2?.91:.61)/rows)
+ for(let j=0;j<count;j++){
+  const fading=focus?.air?j>=focus.loss[k]:focus?.k===k&&(focus.reveal||j>=count-focus.amount)
+  if(added!==fading)continue
+  let row=Math.floor(j/cols),n=Math.min(cols,count-row*cols)
+  if(w.t===4){
+   const dx=count===1?0:j===2?0:j===0?-.31:.31
+   scout(x+(dx+(w.p?.075:-.075))*factor,y+(count<3?0:j===2?.31:-.22)*factor,factor<1?.24:.154,.402*factor,w.p)
+   continue
+  }
+  piece(w.t,x+(j%cols-(n-1)/2)*1.11/cols*factor,y+(.09+(row-(rows-1)/2)*1.08/rows)*factor,factor<1?.24:.154,size*factor,w.p,w.level)
+ }
+}
+function project(x,y,z=0){return [ox+x*scale,oy+(y*Math.sin(pitch)-z*Math.cos(pitch))*scale]}
+function badge(text,x,y,fg='#fff7dd',bg='#14231ed9',size=12){
+ ctx.font='bold '+size+'px system-ui';ctx.textAlign='center';ctx.textBaseline='middle'
+ let w=ctx.measureText(text).width+6
+ ctx.fillStyle=bg;ctx.fillRect(x-w/2,y-size*.65,w,size*1.3);ctx.fillStyle=fg;ctx.fillText(text,x,y)
+}
+function ring(k,color,outline=false){
+ let [x,y]=center(k);ctx.beginPath()
+ for(let j=0;j<6;j++)ctx.lineTo(...project(x+.95*Math.sin(j*TAU/6),y+.95*Math.cos(j*TAU/6)))
+ ctx.closePath();if(!outline){ctx.fillStyle=color+(color==='#ffaaaa'?'65':'33');ctx.fill()}ctx.strokeStyle=color;ctx.lineWidth=outline?1:3;ctx.stroke()
+}
+function hud(){
+ ctx.clearRect(0,0,width,height)
+ $('readout').textContent=''
+ let v=s.u[i],card=s.hand[c]
+ const editing=card===8&&!playing
+ const preview=editing&&hover>=0?reconLine(s.cells,hover,reconAngle):null
+ const green=new Set(preview?.band.map(e=>e.k))
+ s.cells.forEach((_,k)=>{
+  let [x,y]=center(k),[X,Y]=project(x,y),w=over[k]||s.u[k],own=w?.p===s.p&&w.o
+  if(s.editing){
+   if(s.terrain[k]===-2)ring(k,'#537277',true)
+   if(k===hover)ring(k,s.invalid?'#ff7358':'#8df5be')
+   if(s.terrain[k]===-2)return
+  }
+  if(!focus){
+  if(reserveSlot!=null&&s.deploy?.includes(k))ring(k,'#6bffc4')
+  else if(c!==null){
+   if(editing)ring(k,green.has(k)?'#45ff85':'#c7edffd0',!green.has(k))
+   if(card===7&&s.dropZone.includes(k))ring(k,'#8fffd1')
+   if(!isBuilding(k)&&s.terrain[k]!==-1&&[1,3].includes(card)&&s.zone.includes(k))ring(k,'#ffaaaa')
+   if(card===3&&!isBuilding(hover)&&!isBuilding(k)&&s.terrain[hover]!==-1&&s.terrain[k]!==-1&&s.zone.includes(hover)&&(k===hover||s.adj[hover].includes(k)))ring(k,'#ff4935')
+   if(card===4&&!s.guards.includes(k)&&own&&w.t<2||card===5&&own&&w.t===2||card===0&&!s.guards.includes(k)&&own&&!w.m&&!w.a||card===6&&!isBuilding(k)&&w&&!w.o&&w.p!==s.p||card===1&&!isBuilding(k)&&w?.t!==3&&!s.guards.includes(k)&&s.zone.includes(k)&&w?.o&&!own)ring(k,card===1?'#ff5252':'#8fffd1')
+  }else if(i===k)ring(k,'#ffffff')
+  else if(v?.adj?.includes(k)&&!w&&!s.guards.includes(i)&&!v.tracks&&!v.m&&!v.a&&s.ap&&isBuilding(k)&&s.bases[s.p]!==k&&v.o&&v.t!==3)ring(k,'#72ffdd')
+  else if(v?.reach.includes(k))ring(k,'#ffe568')
+  else if(!s.guards.includes(i)&&v?.attack.includes(k)&&w&&w.p!==s.p&&!v.a&&s.ap)ring(k,'#ff5343')
+  if(k===hover&&!editing&&!s.editing)ring(k,'#fff3b8')
+  }
+  if(s.pending?.kind==='escort'&&(s.pending.area||[s.pending.j]).includes(k)){
+   ring(k,'#ffaaaa');ring(k,'#ff4747')
+  }
+  if(s.terrain[k]===-1){
+   if(k===hover)$('readout').textContent='战争迷雾 · 当前无视野'
+   return
+  }
+  let title=s.bases.includes(k)?'玩家 '+(s.bases.indexOf(k)+1)+' 大本营':s.stars.includes(k)?'战略要地':siteNames[s.bonus[k]]
+  let text=w&&!s.guards.includes(k)?(w.o?w.para?'伞兵':types[w.t]:'暗棋'):''
+  if(k===hover||k===i&&hover<0){
+   let detail=[title,text,biomes[s.terrain[k]],s.guards.includes(k)?'玩家 '+(w.p+1)+' 驻防':''].filter(Boolean).join(' · ')
+   $('readout').textContent=detail
+  }
+  let h=scale*Math.sin(pitch),site=s.bonus[k]!==undefined
+  let terrainOn=s.terrain[k]!==4&&(s.editing||terrainLabels)
+  if(w?.level&&walking?.start!==k){
+   const rank=focus?.promotion&&focus.k===k?focus.rank:w.level
+   if(rank){
+    const size=Math.max(10,Math.min(24,scale*.39))
+    ctx.save();ctx.font='bold '+size+'px serif';ctx.textAlign='center';ctx.textBaseline='middle'
+    ctx.lineWidth=3;ctx.strokeStyle='#462e0c';ctx.fillStyle='#ffda54'
+    const line=Y+h*.52
+    ctx.strokeText('★'.repeat(rank),X,line);ctx.fillText('★'.repeat(rank),X,line);ctx.restore()
+   }
+  }
+  let unit=w&&!s.guards.includes(k)&&walking?.start!==k&&(!w.o||(!site&&scale>=35))
+  let fs=Math.min(14,Math.max(8,scale*.29),Math.max(7,h*.42))
+  let terrainSize=Math.min(fs,12)
+  let lower=Y+h*.73
+  if(terrainOn)badge(biomes[s.terrain[k]],X,lower,'#fffbe7','#17291fd9',terrainSize)
+  if(unit&&(!focus||focus.k!==k||!w.o)){
+   let size=Math.min(fs,Math.max(7,(1.56*scale-5)/text.length))
+   let line=terrainOn?lower-1.34*fs:lower
+   if(h>40&&terrainOn||w.level)line=Y-.82*h
+   badge(text,X,line,'white',w.p?'#a92923':'#10578e',size)
+  }
+  if(site||s.stars.includes(k)||title&&!unit&&scale>=31){
+   let size=Math.min(fs,Math.max(7,(1.62*scale-5)/title.length))
+   let line=terrainOn?lower-1.34*fs:lower
+   if(unit||focus?.k===k)line=Y-.69*h
+   badge(title,X,line,'#fff1be',s.guards.includes(k)?(w.p?'#902f26':'#10578e'):'#48341bf2',size)
+  }
+ })
+ if(walking){
+  const {start,shift}=walking,v=s.u[start], [x,y]=center(start)
+  const [X,Y]=project(x+shift[0],y+shift[1],shift[2])
+  if(!v.o||scale>=35)badge(v.o?types[v.t]:'暗棋',X,Y+.72*scale*Math.sin(pitch),'white',v.p?'#a92923':'#10578e',Math.min(14,Math.max(9,scale*.31)))
+ }
+ for(let {k,v,left,q} of effects){
+  let [x,y]=project(...center(k),.35)
+  ctx.globalAlpha=1-q*.85
+  for(let n=0;n<36;n++){
+   let r=(.3+n%7*.15)*q*scale
+   ctx.fillStyle=v.t<2?'#b53121':['#fc8222','#fff4b4','#504b45'][n%3]
+   ctx.beginPath();ctx.arc(x+Math.cos(n*13)*r,y+Math.sin(n*13)*r-q*scale*.3,(.2-.15*q)*scale,0,TAU);ctx.fill()
+  }
+  ctx.globalAlpha=1;badge(left?'受损':'阵亡',x,y-scale*q,'white','#9e3926',16)
+ }
+ if(editing){
+  $('readout').textContent='飞机侦察 · 滚轮旋转 '+(reconAngle*15)+'° · 左键确认'+(preview?' · '+green.size+' 格':'')
+  if(preview){
+   const [x,y]=center(hover),{start,end,dx,dy}=preview
+   const pos=d=>project(x+d*dx,y+d*dy)
+   ctx.save();ctx.strokeStyle='#baffce';ctx.lineWidth=2;ctx.setLineDash([7,5])
+   ctx.beginPath();ctx.moveTo(...pos(start+1));ctx.lineTo(...pos(end-1));ctx.stroke()
+   ctx.setLineDash([])
+   for(let d=start+1.8;d<end-1;d+=4){
+    const [u,v]=pos(d),[a,b]=pos(d-.46)
+    ctx.beginPath();ctx.moveTo(a+(v-b)*.55,b-(u-a)*.55);ctx.lineTo(u,v);ctx.lineTo(a-(v-b)*.55,b+(u-a)*.55);ctx.stroke()
+   }
+   ctx.restore()
+  }
+ }
+ if(!playing&&!s.editing&&v?.vision&&c===null){
+  const zone=new Set(v.vision)
+  ctx.save();ctx.strokeStyle='#86f6ff';ctx.lineWidth=2.5;ctx.setLineDash([5,4]);ctx.beginPath()
+  for(const k of zone){
+   const [x,y]=center(k)
+   for(const j of s.adj[k])if(!zone.has(j)){
+    const [a,b]=center(j),dx=(a-x)/Math.sqrt(12),dy=(b-y)/Math.sqrt(12)
+    ctx.moveTo(...project((a+x)/2-dy,(b+y)/2+dx))
+    ctx.lineTo(...project((a+x)/2+dy,(b+y)/2-dx))
+   }
+  }
+  ctx.stroke();ctx.restore()
+ }
+ if(focus?.promotion){
+  const v=s.u[focus.k]
+  $('readout').textContent=(v.para?'伞兵':types[v.t])+' · '+(focus.rank===v.level?'晋升 '+'★'.repeat(v.level)+'　结算 +'+v.level:'歼敌晋升')
+ }else if(duel)duelHud()
+ else if(reconFlight)reconHud()
+ else if(cinema)specialHud()
+ else if(sortie)flightEffects()
+ else if(focus){
+  let v=s.u[focus.k]
+  $('readout').textContent=focus.arrival?((focus.p===s.p?'我方':'敌方')+'增援 · '+types[focus.t]):focus.cover?'定向侦察 · 正在识别暗棋':focus.flag?'战略要地 · 玩家 '+(focus.side+1)+' 升旗驻防':(focus.card?names[focus.card]:siteNames[s.bonus[focus.site]])+' · '+(focus.scanning?'雷达侦察 · 暗棋':focus.intro?(focus.empty?'已占领 · 暂无符合条件的部队':focus.reveal?'已占领 · 启动雷达':'已占领 · 正在分配增益'):(focus.number||1)+' / '+(focus.total||1)+'　'+types[v.t]+(focus.amount?'  生命 +'+focus.amount:'  已揭示'))
+  ring(focus.k,'#96ffbe')
+ }
+ $('scale').textContent=Math.round(zoom*100)+'%　滚轮缩放 · 拖动平移 · 双击空白复位'
+}
+function dimensions(){
+ width=field.clientWidth;height=field.clientHeight
+ scale=Math.min(width/38,height/(22*Math.sin(pitch)+2))*zoom
+ panX=Math.max(-18,Math.min(18,panX));panY=Math.max(-15,Math.min(15,panY))
+ ox=width/2-panX*scale;oy=height/2-(panY-.25)*scale*Math.sin(pitch)
+}
+function draw(o={},f=[]){
+ over=o;effects=f
+ if(!field?.isConnected||!gl||!s.u)return
+ dimensions()
+ let ratio=Math.min(2,Math.max(1.4,devicePixelRatio)),w=Math.round(width*ratio),h=Math.round(height*ratio)
+ if(!w||!h)return
+ if(surface.width!==w||surface.height!==h){
+  surface.width=w;surface.height=h
+ }
+ if(field.width!==w||field.height!==h){field.width=w;field.height=h}
+ ctx.setTransform(ratio,0,0,ratio,0,0)
+ const mask=JSON.stringify([s.terrain,s.cells])
+ if(!base||mask!==terrainKey){terrain();terrainKey=mask;cache=''}
+ let key=JSON.stringify([s.u,s.bonus,s.bases,s.stars,o,focus,walking?.path])
+ if(cache!==key){
+  s.cells.forEach((_,k)=>scenery(k,o[k]||s.u[k]||walking?.path.includes(k)));props=batch(props)
+  for(let [k,v] of Object.entries({...s.u,...o}))if(+k!==walking?.start)formation(+k,v)
+  units=batch(units)
+  if(walking){formation(walking.start,s.u[walking.start]);walker=batch(walker)}
+  if(focus){
+   if(focus.promotion)formation(focus.k,{...s.u[focus.k],level:focus.rank},true)
+   else if(focus.cover){
+    const [x,y]=center(focus.k)
+    solid(x,y,.16,.42,.42,.4,team[s.u[focus.k].p],6,.87)
+   }else if(focus.air){for(let k of Object.keys(focus.loss))formation(+k,o[k],true)}
+   else if(!focus.intro)formation(focus.k,s.u[focus.k],true)
+   incoming=batch(incoming)
+  }
+  cache=key
+ }
+ const layers=[base,props,units]
+ if(walking)layers.push(walker)
+ if(focus?.flag){
+  let [x,y]=center(focus.k)
+  let lowering=rise<.35,level=lowering?1-rise/.35:(rise-.35)/.65
+  box(x+.64,y+.2,.12+level,.23,.03,.34,lowering?0xffb934:team[focus.side])
+  banner=batch(banner);layers.push(banner)
+ }else if(focus)layers.push(incoming)
+ if(reconFlight){reconGeometry();flightBatch=batch(flightBatch);layers.push(flightBatch)}
+ if(cinema){specialGeometry();flightBatch=batch(flightBatch);layers.push(flightBatch)}
+ if(sortie){flightGeometry();flightBatch=batch(flightBatch);layers.push(flightBatch)}
+ render(w,h,panX,panY-.25,scale*ratio,pitch,layers);hud()
+}
+function locate(e){
+ let rect=field.getBoundingClientRect(),x=(e.clientX-rect.left-ox)/scale,y=(e.clientY-rect.top-oy)/(scale*Math.sin(pitch))
+ return s.cells.findIndex((_,k)=>{
+  let [a,b]=center(k)
+  return Math.abs(x-a)<=R/2&&Math.abs(y-b)+Math.abs(x-a)/R<=1
+ })
+}
+function schedule(){cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>draw(over,effects))}
+let watcher
+function mount(first){
+ field=$('field');ctx=field.getContext('2d')
+ if(!gl){
+  try{init()}catch{ if(focus){
+  let v=s.u[focus.k]
+  $('readout').textContent=focus.arrival?((focus.p===s.p?'我方':'敌方')+'增援 · '+types[focus.t]):focus.cover?'定向侦察 · 正在识别暗棋':focus.flag?'战略要地 · 玩家 '+(focus.side+1)+' 升旗驻防':(focus.card?names[focus.card]:siteNames[s.bonus[focus.site]])+' · '+(focus.scanning?'雷达侦察 · 暗棋':focus.intro?(focus.empty?'已占领 · 暂无符合条件的部队':focus.reveal?'已占领 · 启动雷达':'已占领 · 正在分配增益'):(focus.number||1)+' / '+(focus.total||1)+'　'+types[v.t]+(focus.amount?'  生命 +'+focus.amount:'  已揭示'))
+  ring(focus.k,'#96ffbe')
+ }
+ $('scale').textContent='WebGL 启动失败，请开启浏览器硬件加速并刷新';return }
+ }
+ field.before(surface)
+ if(first){fitMap();hover=-1}
+ watcher?.disconnect();watcher=new ResizeObserver(schedule);watcher.observe(field)
+ let drag
+ field.onwheel=e=>{
+  if(playing||focus){e.preventDefault();return}
+  e.preventDefault()
+  if(s.hand[c]===8&&!playing){
+   hover=locate(e)
+   reconAngle=(reconAngle+Math.sign(e.deltaY)+24)%24
+   hud();return
+  }
+  let rect=field.getBoundingClientRect(),dx=e.clientX-rect.left-width/2,dy=(e.clientY-rect.top-height/2)/Math.sin(pitch),prev=scale
+  zoom=Math.max(.85,Math.min(7,zoom*Math.exp(-Math.max(-240,Math.min(240,e.deltaY*(e.deltaMode?16:1)))*.0015)))
+  dimensions();panX+=dx*(1/prev-1/scale);panY+=dy*(1/prev-1/scale);dimensions();schedule()
+ }
+ field.oncontextmenu=e=>{if(!s.editing)e.preventDefault()}
+ field.onpointerdown=e=>{
+  if(e.button===2&&!s.editing){drag=null;if(!playing&&c!==null){c=null;hover=-1;window.render()}return}
+  if(playing||focus)return;field.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,a:panX,b:panY}}
+ field.onpointermove=e=>{
+  if(drag){
+   let x=e.clientX-drag.x,y=e.clientY-drag.y
+   if(Math.hypot(x,y)>4||drag.moved){
+    drag.moved=true;panX=drag.a-x/scale;panY=drag.b-y/(scale*Math.sin(pitch));hover=-1;schedule()
+   }
+  }else if(!playing){
+   let k=locate(e);if(k!==hover){hover=k;if(s.editing)editorView(k);else hud()}
+  }
+ }
+ field.onpointercancel=()=>drag=null
+ field.onpointerleave=()=>{hover=-1;if(s.editing)editorView(-1);else hud()}
+ field.onpointerup=e=>{
+  let click=drag&&!drag.moved;drag=null
+  if(click){let k=locate(e);if(k>=0){if(s.editing){commitTiles(placement(k));return}if(reserveSlot!=null||[1,3,6,8].includes(s.hand[c])){pick(k);return}if(isBuilding(k)&&!playing&&!s.pending)siteTip(k);else pick(k)}}
+ }
+ field.ondblclick=e=>{if(locate(e)<0)reset()}
+}
+let sample
+function portrait(el,t,player=s.p,level=0){
+ if(!gl)return
+ piece(t,0,0,0,1,player,level);sample=batch(sample)
+ let size=Math.min(surface.width,surface.height,180)
+ render(size,size,0,-.7,size*(t===4?.58:t<2?.79:.49),.55,[sample])
+ el.getContext('2d').drawImage(surface,0,surface.height-size,size,size,0,0,el.width,el.height)
+ schedule()
+}
+// All times are relative to the start of the shared card event.
+function flightGeometry(){
+ const {route,drops,clock,side}=sortie
+ const n=route.findIndex(point=>point.time>clock)
+ if(n>0){
+  const a=route[n-1],b=route[n],f=(clock-a.time)/(b.time-a.time)
+  const x=a.x+(b.x-a.x)*f,y=a.y+(b.y-a.y)*f
+  const angle=Math.atan2(b.y-a.y,b.x-a.x)+side*Math.PI
+  const cs=Math.cos(angle),sn=Math.sin(angle)
+  piece(3,0,0,2.12,.79,side)
+  for(let j=0;j<data.length;j+=6){
+   let dx=data[j],dy=data[j+1]
+   data[j]=x+dx*cs-dy*sn;data[j+1]=y+dx*sn+dy*cs
+  }
+ }
+ for(let d of drops){
+  let q=(clock-d.time)/670
+  if(q<0||q>=1)continue
+  let z=2.46-2.18*q*q
+  solid(d.x,d.y,z,.105,.105,.34,0x252e34,9,.68)
+  solid(d.x,d.y,z+.27,.09,.09,.065,0xffb539,9)
+  solid(d.x,d.y,z+.34,.055,.055,.11,0x57606a,6,1.9)
+ }
+}
+function flightEffects(){
+ const {clock,drops,area,fade,loss}=sortie
+ $('readout').textContent=(area?'地毯轰炸':'精准打击')+' · '+(clock<950?'锁定目标':clock<fade?'空袭中':'伤害结算')
+ const mark=Math.min(1,Math.max(0,(clock-350)/450))
+ ctx.save()
+ if(clock<fade){
+  for(const k of new Set(drops.map(d=>d.k))){
+   ctx.globalAlpha=.65*mark
+   ring(k,'#ffae52')
+  }
+ }
+ for(let d of drops){
+  let t=clock-d.time
+  if(t>=0&&t<670){
+   let [x,y]=project(d.x,d.y,2.69-2.18*(t/670)**2)
+   ctx.globalAlpha=.82;ctx.strokeStyle='#fff1bc';ctx.lineWidth=scale*.023
+   ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x,y-scale*.32);ctx.stroke()
+  }
+  let q=(t-670)/850
+  if(q<0||q>=1)continue
+  let [x,y]=project(d.x,d.y,.27)
+  ctx.globalAlpha=1-q
+  ctx.strokeStyle='#ffe29c';ctx.lineWidth=scale*.04
+  ctx.beginPath();ctx.ellipse(x,y,scale*q,scale*q*.74,0,0,TAU);ctx.stroke()
+  for(let n=0;n<21;n++){
+   let a=n*2.4,r=(.13+.7*q)*scale*(.4+n%5*.17)
+   let X=x+Math.cos(a)*r,Y=y+Math.sin(a)*r-q*scale*.58
+   ctx.fillStyle=q>.45?(n%2?'#413c38':'#887567'):['#ff6e19','#ffd34d','#fff9cf'][n%3]
+   ctx.beginPath();ctx.arc(X,Y,scale*(.09+.13*(1-q))*(.62+n%3*.21),0,TAU);ctx.fill()
+  }
+ }
+ ctx.restore()
+ if(clock>=fade)for(let k in loss){
+  let [x,y]=project(...center(+k),1.06)
+  badge(loss[k]?'−'+(over[k].h-loss[k]):'阵亡',x,y,'#fff','#98291d',16)
+ }
+}
+async function airstrike(ev,hits){
+ if(!gl)return
+ const home=[panX,panY,zoom,pitch],area=ev.card===3,[x,y]=center(ev.target)
+ const a=1.04,fit=Math.min(width/(area?6.8:4.4),height/(area?7.3:5.4))
+ const target=[x,y-.24,Math.min(7,fit/Math.min(width/38,height/(22*Math.sin(a)+2))),a]
+ const loss={},before={}
+ for(let h of hits){loss[h.k]=h.left;before[h.k]=h.v}
+ const dir=ev.side?-1:1
+ let drops
+ if(area){
+  const keys=s.adj[ev.target].filter(k=>!isBuilding(k)&&(ev.side!==s.p||s.terrain[k]!==-1)).sort((i,j)=>{
+   const angle=k=>{let [X,Y]=center(k);return Math.atan2(Y-y,(X-x)*dir)}
+   return angle(i)-angle(j)
+  })
+  keys.push(ev.target)
+  drops=keys.map((k,n)=>{let [X,Y]=center(k);return {k,x:X,y:Y,time:1230+n*325}})
+ }else drops=[-1,0,1].map((m,n)=>({k:ev.target,x:x+m*.39*dir,y,time:1430+475*n}))
+ const first=drops[0],last=drops.at(-1)
+ const route=[{x:first.x-dir*5,y:first.y,time:780},...drops,{x:last.x+dir*5,y:last.y,time:last.time+610}]
+ const fade=area?4180:3540
+ focus={k:ev.target,air:true,loss}
+ sortie={area,route,drops,side:ev.side,clock:0,fade,loss}
+ hover=-1
+ const smooth=t=>{t=Math.min(1,Math.max(0,t));return t*t*(3-2*t)}
+ const start=performance.now()
+ try{
+  while(true){
+   let t=performance.now()-start
+   sortie.clock=t
+   let back=smooth((t-ev.duration+480)/480)
+   ;[panX,panY,zoom,pitch]=home.map((v,n)=>v+(target[n]-v)*smooth((t-(n===2?340:0))/(n===2?570:510))*(1-back))
+   opacity=1-smooth((t-fade)/850)
+   draw(before)
+   if(t>=ev.duration)break
+   await new Promise(resolve=>setTimeout(resolve,16))
+  }
+ }finally{
+  ;[panX,panY,zoom,pitch]=home
+  focus=null;sortie=null;opacity=1;over={}
+ }
+}
+async function march(path){
+ const start=path[0],v=s.u[start]
+ if(!v||!gl)return
+ const points=path.map(center),[x,y]=points[0],segments=path.length-1
+ walking={path,start,shift:[0,0,0]}
+ hover=-1
+ try{
+  draw()
+  const begin=performance.now()
+  while(true){
+   const t=Math.min(1,(performance.now()-begin)/1000)
+   const progress=segments*(t*t*(3-2*t))
+   const j=Math.min(segments-1,Math.floor(progress)),f=progress-j
+   const [a,b]=points[j],[c,d]=points[j+1]
+   walking.shift=[a+(c-a)*f-x,b+(d-b)*f-y,(v.o&&v.t===3?1.18:.045)*Math.sin(Math.PI*t)]
+   draw()
+   if(t>=1)break
+   await new Promise(resolve=>setTimeout(resolve,16))
+  }
+ }finally{walking=null}
+}
+async function reward(g){
+ if(!gl||!s.u[g.k])return
+ const camera=()=>[panX,panY,zoom,pitch]
+ if(!prior)prior=camera()
+ const home=prior
+ hover=-1
+ const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms))
+ async function animate(ms,fn){
+  let elapsed=0,last=performance.now()
+  while(elapsed<ms){
+   let now=performance.now()
+   elapsed=Math.min(ms,elapsed+Math.min(80,now-last))
+   last=now
+   let t=elapsed/ms
+   fn(t*t*(3-2*t));draw(focus.intro?over:{})
+   if(elapsed<ms)await wait(20)
+  }
+ }
+ async function fly(to,ms){
+  let from=camera()
+  await animate(ms,q=>{[panX,panY,zoom,pitch]=from.map((v,n)=>v+(to[n]-v)*q)})
+ }
+ function target(k,pixels){
+  let [x,y]=center(k)
+  return [x,y+.25,Math.min(7,pixels/Math.min(width/38,height/(22*Math.sin(.99)+2))),.99]
+ }
+ try{
+  opacity=0
+  if(g.card===6){
+   const to=target(g.k,152)
+   focus={...g,cover:true};opacity=1
+   await fly([to[0],to[1],zoom,pitch],400)
+   await fly(to,480)
+   await animate(510,q=>opacity=1-q)
+   focus=g
+   await animate(900,q=>opacity=q)
+   await wait(610);await fly(home,400);return
+  }
+  if(g.flag){
+   rise=0;focus={...g,intro:true}
+   await fly(target(g.k,145),475)
+   await animate(1580,q=>rise=q)
+   await wait(250)
+   await fly(home,390)
+   return
+  }
+  if(g.empty||g.number===1){
+   focus={...g,k:g.site,intro:true}
+   let before={}
+   if(g.reveal)before[g.k]={p:s.u[g.k].p,o:false}
+   if(g.amount)before[g.k]={...s.u[g.k],h:s.u[g.k].h-g.amount}
+   draw(before)
+   let from=camera(),to=target(g.site,98)
+   await animate(420,q=>{[panX,panY,zoom,pitch]=from.map((v,n)=>v+(to[n]-v)*q);over=before})
+   await wait(380)
+  }
+  if(!g.empty){
+   if(g.reveal){
+    focus={...g,intro:true,scanning:true}
+    draw({[g.k]:{p:s.u[g.k].p,o:false}})
+    await fly(target(g.k,152),520)
+    await wait(320)
+   }
+   focus=g
+   if(g.card){
+    const to=target(g.k,152)
+    await fly([to[0],to[1],zoom,pitch],310)
+    await fly(to,330)
+   }else if(!g.reveal)await fly(target(g.k,152),450)
+   else draw()
+   await wait(180)
+   await animate(940,q=>opacity=q)
+   await wait(320)
+  }
+  if(!g.more)await fly(home,385)
+ }finally{
+  if(!g.more){[panX,panY,zoom,pitch]=home;prior=null}
+  focus=null;opacity=1;draw()
+ }
+}
+function fitMap(){
+ panX=panY=0;zoom=1;pitch=.92
+ if(!s.customMap)return
+ const points=s.cells.map((_,k)=>center(k)),xs=points.map(p=>p[0]),ys=points.map(p=>p[1])
+ const left=Math.min(...xs),right=Math.max(...xs),top=Math.min(...ys),bottom=Math.max(...ys)
+ panX=(left+right)/2;panY=(top+bottom)/2-.25
+ dimensions()
+ if(scale>0)zoom=Math.max(.85,Math.min(5,width/(right-left+3.6)/scale,height/((bottom-top)*Math.sin(pitch)+4)/scale))
+}
+function reset(){if(playing)return;fitMap();draw(over,effects)}
+function tilt(){if(playing)return;pitch=pitch<.8?.92:pitch<1.1?1.32:.67;draw(over,effects)}
+let cinema=null
+const clamp01=t=>Math.max(0,Math.min(1,t))
+function specialGeometry(){
+ const {x,y,t,side,drop}=cinema
+ if(drop!=null){
+  const q=clamp01((t-450)/2100),fold=1-clamp01((t-2550)/400)
+  if(q===1&&!cinema.shot){
+   solid(x,y,.014,.746,.746,.116,team[side],24,.96)
+   solid(x,y,.13,.665,.665,.022,0x273837,24)
+  }
+  for(let j=0;j<5;j++){
+   let a=x+(j-2)*.222+(1-q)*(.45*Math.sin(q*6)+.24*(j-2))
+   let b=y+.09+(1-q)*((j%2)*.86-.43)
+   let z=.154+(1-q)*(3.2+j*.23)
+   if(cinema.shot&&t>1350+j*170)continue
+   piece(0,a,b,z,.45,side)
+   if(!fold)continue
+   const rad=fold*(.115+.365*Math.min(1,(1-q)*4))
+   const cap=(n,h)=>[a+Math.cos(n*TAU/20)*rad*Math.cos(h),b+Math.sin(n*TAU/20)*rad*Math.cos(h),z+.43+fold*.72+rad*(Math.sin(h)*.78+.05*(n%2))]
+   for(let n=0;n<20;n++){
+    for(let m=0;m<5;m++){
+     let lo=m*Math.PI/10,hi=lo+Math.PI/10,C=n%5===0?team[side]:n%2?0xd1bc88:0xffefc5
+     tri(cap(n,lo),cap(n+1,lo),cap(n,hi),C,.72+m*.068)
+     tri(cap(n,hi),cap(n+1,lo),cap(n+1,hi),C,.72+m*.068)
+    }
+    if(n%2===0)tri(cap(n,0),[a-.008,b,z+.34],[a+.008,b+.009,z+.34],0xfff5d6)
+   }
+  }
+  return
+ }
+ const d=side?-1:1,fall=clamp01((t-1920)/1130)
+ const F=[x+d*(t-2180)*.0032,y+.36,2.2+fall*.8]
+ const B=[x-d*(t-2110)*.00155,y-.33+fall*.42,2.05-fall*fall*1.89]
+ cinema.F=F;cinema.B=B
+ piece(3,F[0],F[1],F[2]-.39,.69,side)
+ if(fall<1){
+  let start=data.length
+  piece(3,0,0,-.56,1,1-side)
+  for(let sign of [-1,1]){
+   box(0,sign*.96,0,.18,.39,.065,team[1-side])
+   box(-d*.14,sign*.62,.02,.34,.104,.145,iron)
+   box(-d*.43,sign*.62,.04,.055,.112,.13,0xe1be6f)
+  }
+  let a=fall*5,b=d*fall*1.23
+  for(let n=start;n<data.length;n+=6){
+   let u=data[n],v=data[n+1],w=data[n+2],h=v*Math.sin(a)+w*Math.cos(a)
+   data[n]=B[0]+u*Math.cos(b)-h*Math.sin(b)
+   data[n+1]=B[1]+v*Math.cos(a)-w*Math.sin(a)
+   data[n+2]=B[2]+u*Math.sin(b)+h*Math.cos(b)
+  }
+ }
+}
+function specialHud(){
+ const {drop,t,F,B,side}=cinema
+ $('readout').textContent=drop!=null?'空降伞兵 · '+(t<2550?'正在降落':'着陆完成，下一己方回合可行动'):'战机护航 · 玩家 '+(side+1)+' 拦截成功'
+ if(drop!=null){
+  if(cinema.shot){
+   $('readout').textContent=t<1350?'空降伞兵 · 正在降落':'降落区遭遇敌军 · 伞兵全灭'
+   ctx.save()
+   for(let j=0;j<5;j++){
+    const hit=1350+j*170,q=(hit-450)/2100,f=(t-hit)/830
+    const [x,y]=project(cinema.x+(j-2)*.222+(1-q)*(.45*Math.sin(q*6)+.24*(j-2)),cinema.y+.09+(1-q)*((j%2)*.86-.43),.4+(1-q)*(3.2+j*.23))
+    if(f<-.26||f>1)continue
+    if(f<0){
+     const [a,b]=project(cinema.x,cinema.y,.2)
+     ctx.strokeStyle='#ffe182';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(a,b);ctx.lineTo(x+(a-x)*(-f*3.8),y+(b-y)*(-f*3.8));ctx.stroke()
+    }else{
+     ctx.globalAlpha=1-f
+     for(let n=0;n<20;n++){
+      ctx.fillStyle=f>.4?'#63574c':n%2?'#ff782c':'#ffdf79'
+      ctx.beginPath();ctx.arc(x+Math.sin(n*2.4)*scale*f*.56,y+scale*f*(.41*Math.cos(n*2.4)-.38),scale*(.085+.12*f),0,TAU);ctx.fill()
+     }
+    }
+   }
+   ctx.restore()
+  }
+  return
+ }
+ const [a,b]=project(...F),[x,y]=project(...B)
+ ctx.save()
+ if(t>=1130&&t<1990){
+  ctx.lineWidth=2.4;ctx.strokeStyle='#fff3a3';ctx.shadowBlur=9;ctx.shadowColor='#ff8800'
+  for(let n=0;n<4;n++){
+   let f=((t-1130)/250+n*.25)%1
+   ctx.beginPath();ctx.moveTo(a+(x-a)*f,b+(y-b)*f);ctx.lineTo(a+(x-a)*(f+.11),b+(y-b)*(f+.11));ctx.stroke()
+  }
+ }
+ if(t>1850){
+  ctx.globalAlpha=clamp01((3730-t)/500)
+  for(let n=0;n<44;n++){
+   let f=((t-1850)/750+n/44)%1,rad=scale*f*(t>3030?1:.48),h=n*2.4
+   ctx.fillStyle=f>.49?'#352f2b88':f>.23?'#f55b13dc':'#fff398'
+   ctx.beginPath();ctx.arc(x+Math.cos(h)*rad,y+Math.sin(h)*rad-rad,scale*(.046+f*.14),0,TAU);ctx.fill()
+  }
+ }
+ ctx.restore()
+}
+async function special(ev){
+ const k=ev.drop??ev.intercept,[x,y]=center(k),home=[panX,panY,zoom,pitch]
+ const drop=ev.drop!=null,ms=drop?3500:4000,a=.86
+ const fit=Math.min(width/(drop?5:8),height/6)
+ const target=[x,y-1.1,Math.min(7,fit/Math.min(width/38,height/(22*Math.sin(a)+2))),a]
+ const start=performance.now()
+ focus={k,intro:true};cinema={...ev,x,y,t:0}
+ try{
+  while(true){
+   const t=cinema.t=performance.now()-start
+   const q=clamp01(Math.min(t/510,(ms-t)/470))
+   ;[panX,panY,zoom,pitch]=home.map((v,j)=>v+(target[j]-v)*q*q*(3-2*q))
+   draw()
+   if(t>=ms)break
+   await delay(16)
+  }
+ }finally{
+  ;[panX,panY,zoom,pitch]=home
+  cinema=focus=null
+ }
+}
+let reconFlight=null
+function reconGeometry(){
+ const {x,y,dx,dy,side}=reconFlight
+ piece(3,0,0,1.72,1.02,side)
+ // Mirror the livery independently from the direction of flight.
+ for(let n=0;n<data.length;n+=6){
+  let u=data[n]*(side?-1:1),v=data[n+1]
+  data[n]=x+u*dx-v*dy;data[n+1]=y+u*dy+v*dx
+ }
+}
+function reconHud(){
+ const f=reconFlight,own=f.side===s.p
+ $('readout').textContent=own?'飞机侦察 · 沿航线展开视野':'敌方侦察机飞越'
+ ctx.save()
+ if(own){
+  for(const {k,d} of f.band)if(d<=f.at&&d>f.at-2.6){
+   ctx.globalAlpha=1-(f.at-d)/2.6;ring(k,'#68ffad')
+  }
+ }
+ ctx.globalAlpha=.8
+ const [x,y]=project(f.x,f.y,2.3),[u,v]=project(f.x-f.dx*2,f.y-f.dy*2,2.3)
+ const trail=ctx.createLinearGradient(x,y,u,v)
+ trail.addColorStop(0,'#ffffff');trail.addColorStop(1,'#ffffff00')
+ ctx.strokeStyle=trail;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(u,v);ctx.stroke()
+ ctx.restore()
+}
+async function recon(ev,after){
+ if(!gl||ev.elapsed>=5000)return
+ const {j,angle}=ev.recon,line=reconLine(s.cells,j,angle)
+ const [x,y]=center(j),home=[panX,panY,zoom,pitch]
+ const start=performance.now()-(ev.elapsed||0)
+ let next=0
+ const f=reconFlight={...line,side:ev.side}
+ focus={k:j,intro:true};hover=-1
+ s={...s,u:{...s.u},terrain:s.terrain.slice()}
+ try{
+  while(true){
+   const t=performance.now()-start
+   const q=clamp01(Math.min(t/420,(5000-t)/420))
+   ;[panX,panY,zoom,pitch]=home.map((v,k)=>v+([0,0,.93,1.03][k]-v)*q*q*(3-2*q))
+   f.at=line.start+(line.end-line.start)*clamp01((t-400)/4200)
+   f.x=x+line.dx*f.at;f.y=y+line.dy*f.at
+   if(ev.side===s.p){
+    while(next<line.band.length&&line.band[next].d<=f.at){
+     const k=line.band[next++].k
+     s.terrain[k]=after.terrain[k]
+     if(after.u[k])s.u[k]=after.u[k]
+    }
+   }
+   draw()
+   if(t>=5000)break
+   await delay(16)
+  }
+ }finally{
+  ;[panX,panY,zoom,pitch]=home
+  reconFlight=focus=null
+ }
+}
+function finale(canvas,winner){
+ if(!gl)return
+ const start=performance.now(),out=canvas.getContext('2d')
+ const frame=()=>{
+  if(!canvas.isConnected)return
+  const t=(performance.now()-start)/1000
+  const width=Math.min(surface.width,980,surface.height*3)|0,height=Math.floor(width/3)
+  for(let side=0;side<2;side++)for(let n=0;n<3;n++){
+   const win=winner===side,color=team[side],skin=0xf1c194
+   const x=(side?1.93:-1.93)+(n-1)*1.08,y=n===1?.22:-.18
+   const f=clamp01((t-.15*n)/.94),q=f*f*(3-2*f)
+   const jump=win?.19*Math.max(0,Math.sin((t-.17*n)*7))*q:0
+   const z=jump+.04
+   function rod(ax,az,bx,bz,r,col,depth=.17){
+    const h=Math.hypot(bx-ax,bz-az),a=Math.atan2(bx-ax,bz-az),first=data.length
+    solid(0,0,0,r,r,h,col,9)
+    for(let i=first;i<data.length;i+=6){
+     const u=data[i],v=data[i+2]
+     data[i]=x+ax+u*Math.cos(a)+v*Math.sin(a);data[i+1]+=y+depth;data[i+2]=z+az+v*Math.cos(a)-u*Math.sin(a)
+    }
+   }
+   solid(x,y,0,.39,.23,.032,0x101817,20)
+   for(let d of [-1,1]){
+    box(x+d*.127,y+.035,z,.095,.14,.105,0x352e27)
+    rod(d*.12,.07,d*.097,.49,.092,0x887c59,0)
+    let elbow=d*(.26+.11*q),ez=.55+.35*q
+    const hand=d*(.25+.17*q),hz=.39+(win?.89:.82)*q
+    rod(d*.16,.76,elbow,ez,.079,color,.02)
+    rod(elbow,ez,hand,hz,.061,0xa19164,.07)
+    solid(x+hand,y+.1,z+hz-.028,.058,.052,.112,skin,9)
+   }
+   solid(x,y,z+.42,.225,.159,.405,color,10,.91)
+   solid(x,y,z+.45,.235,.164,.075,0x473b2b,10)
+   solid(x,y,z+.81,.127,.119,.195,skin,12)
+   solid(x,y,z+.964,.181,.176,.049,0x363b31,14)
+   solid(x,y,z+1,.162,.148,.109,color,14,.6)
+   for(const d of [-1,1])box(x+d*.055,y+.117,z+.91,.016,.014,.018,0x443428)
+   if(win){
+    const h=.4+.91*q
+    rod(-.49,h,.51,h+.035,.036,0x9eb0ac)
+    rod(-.52,h,-.13,h+.017,.061,0xb87945)
+   }
+  }
+  sample=batch(sample)
+  render(width,height,0,-2.43,width/7.9,.315,[sample])
+  out.clearRect(0,0,canvas.width,canvas.height)
+  out.drawImage(surface,0,surface.height-height,width,height,0,0,canvas.width,canvas.height)
+  draw()
+  if(t<4.8)requestAnimationFrame(frame)
+ }
+ frame()
+}
+async function arrival(ev){
+ if(!gl)return
+ const {k,t,p,h}=ev.arrival,home=[panX,panY,zoom,pitch],original=s
+ const [x,y]=center(k),a=.99,fit=Math.min(150,width/5,height/4)
+ const target=[x,y+.15,Math.min(7,fit/Math.min(width/38,height/(22*Math.sin(a)+2))),a]
+ const start=performance.now()-(ev.elapsed||0)
+ const smooth=v=>{v=clamp01(v);return v*v*(3-2*v)}
+ // The cinematic reveals only this formation. Never modify the player's fog mask.
+ s={...original,u:{...original.u,[k]:{t,p,h,o:true}}}
+ focus={arrival:true,k,t,p,reveal:true};hover=-1
+ try{
+  while(true){
+   const ms=performance.now()-start,back=smooth((ms-2850)/550)
+   ;[panX,panY,zoom,pitch]=home.map((v,n)=>v+(target[n]-v)*smooth(n<2?ms/700:(ms-700)/650)*(1-back))
+   opacity=smooth((ms-1350)/1050)
+   draw()
+   if(ms>=3400)break
+   await delay(16)
+  }
+ }finally{
+  ;[panX,panY,zoom,pitch]=home
+  opacity=1;focus=null;s=original
+ }
+}
+let duel=null
+function duelHud(){
+ const {e,time}=duel
+ $('readout').textContent=time<0?'敌军现身 · 翻开暗棋':'交战中'
+ if(time<0)return
+ const end=project(...center(e.j),.38)
+ const start=e.i==null?[end[0]-scale*1.7,end[1]]:project(...center(e.i),.38)
+ ring(e.j,'#ff8062')
+ if(e.i!=null)ring(e.i,'#ffcf73')
+ ctx.save()
+ ctx.globalCompositeOperation='lighter'
+ for(let n=0;n<8;n++){
+  let t=(time-n*165)/340
+  if(t<0||t>1.6)continue
+  let [a,b]=n%2?[end,start]:[start,end]
+  const point=q=>[a[0]+(b[0]-a[0])*q,a[1]+(b[1]-a[1])*q-scale*.16*Math.sin(Math.PI*q)]
+  ctx.strokeStyle=n%2?'#ff8048':'#ffdf93';ctx.lineWidth=3;ctx.shadowBlur=10;ctx.shadowColor=ctx.strokeStyle
+  if(t<1){
+   ctx.beginPath();ctx.moveTo(...point(Math.max(0,t-.24)));ctx.lineTo(...point(t));ctx.stroke()
+  }else{
+   const r=(t-1)*scale*.55
+   ctx.globalAlpha=1-(t-1)/.6
+   for(let l=0;l<10;l++){
+    const dx=Math.cos(l*2.4),dy=Math.sin(l*2.4)
+    ctx.beginPath();ctx.moveTo(b[0]+dx*r*.3,b[1]+dy*r*.3);ctx.lineTo(b[0]+dx*r,b[1]+dy*r);ctx.stroke()
+   }
+   ctx.globalAlpha=1
+  }
+ }
+ ctx.restore()
+}
+async function engage(e){
+ if(!gl||e.j==null)return
+ const [x,y]=center(e.j),[u,v]=e.i==null?[x,y]:center(e.i)
+ const escort=e.kind==='escort'
+ const camera=()=>[panX,panY,zoom,pitch]
+ const baseScale=Math.min(width/38,height/(22*Math.sin(.99)+2))
+ const target=(a,b,pixels)=>[a,b+.25,Math.min(7,pixels/baseScale),.99]
+ async function animate(ms,fn){
+  const start=performance.now()
+  for(;;){
+   const q=Math.min(1,(performance.now()-start)/ms)
+   fn(q*q*(3-2*q),q);draw()
+   if(q===1)return
+   await delay(16)
+  }
+ }
+ async function fly(to,ms){
+  const from=camera()
+  await animate(ms,q=>{[panX,panY,zoom,pitch]=from.map((a,n)=>a+(to[n]-a)*q)})
+ }
+ hover=-1
+ try{
+  if(escort){
+   await fly(target(x,y,Math.min(100,width/8,height/7)),700)
+   await delay(900);return
+  }
+  duel={e,time:e.reveal?-1:0}
+  if(e.reveal){
+   focus={k:e.j,reveal:true,cover:true}
+   await fly(target(x,y,Math.min(150,width/5,height/4)),650)
+   await animate(420,q=>opacity=1-q)
+   focus={k:e.j,reveal:true}
+   await animate(620,q=>opacity=q)
+  }
+  focus=null
+  await fly(target((x+u)/2,(y+v)/2,Math.min(145,width/(Math.abs(x-u)+3),height/(Math.abs(y-v)+3))),e.reveal?550:850)
+  await animate(1750,(_,q)=>duel.time=q*1750)
+ }finally{duel=null;focus=null;opacity=1;draw()}
+}
+async function promote(k){
+ if(!gl)return
+ const home=[panX,panY,zoom,pitch],rank=s.u[k].level
+ const [x,y]=center(k),a=.92,baseScale=Math.min(width/38,height/(22*Math.sin(a)+2))
+ const target=[x,y+.25,Math.min(8,Math.min(180,width/4,height/3.6)/baseScale),a]
+ const smooth=t=>{t=clamp01(t);return t*t*(3-2*t)}
+ hover=-1;focus={promotion:true,k,reveal:true,rank:rank-1}
+ try{
+  const start=performance.now()
+  for(;;){
+   const ms=performance.now()-start
+   ;[panX,panY,zoom,pitch]=home.map((v,n)=>v+(target[n]-v)*smooth(n<2?ms/570:(ms-570)/550)*(1-smooth((ms-3150)/650)))
+   focus.rank=ms<1650?rank-1:rank
+   opacity=ms<1650?1-smooth((ms-1120)/530):smooth((ms-1650)/850)
+   draw()
+   if(ms>=3800)break
+   await delay(16)
+  }
+ }finally{
+  ;[panX,panY,zoom,pitch]=home
+  focus=null;opacity=1;draw()
+ }
+}
+return {promote,engage,arrival,finale,recon,special,airstrike,march,reward,draw,mount,portrait,reset,tilt,center,project}
+})()
+
+</script><script>
+let terrainLabels=false,swapping=false
+let roster=[],reserveSlot=null
+const costs=[1,2,4,3,2]
+function prepareBattle(){
+ const locked=s.prep.mine,list=locked||roster,left=10-list.reduce((n,t)=>n+costs[t],0)
+ root.innerHTML=`<article class="loadout"><small>战前配置　 /　 ${escapeText(s.mapName)}　 ·　 玩家 ${s.p+1}</small>
+ <p><b>初始部队 · 已部署 ${s.prep.initial.length} 支暗棋</b><br>${[...types,'伞兵'].map((name,t)=>s.prep.initial.includes(t)?name+' × '+s.prep.initial.filter(x=>x===t).length:'').filter(Boolean).join('　')}</p>
+ <section><h2>待命部队</h2><b>剩余配置点　${left} / 10</b></section>
+ <div class="pool">${types.map((name,t)=>`<button onclick="roster.push(${t});prepareBattle()" ${locked||list.length>=6||left<costs[t]?'disabled':''}>${name}<br><b>${costs[t]} 点</b></button>`).join('')}</div>
+ <p>可选 0–6 支待命部队，点击已选部队移除。无需用完配置点，剩余点数不带入对局。</p>
+ <div class="slots">${Array.from({length:6},(_,n)=>`<button ${locked||list[n]==null?'disabled':''} onclick="roster.splice(${n},1);prepareBattle()"><small>0${n+1}</small><br>${types[list[n]]||'空位'}</button>`).join('')}</div>
+ <section><span>${s.prep.other?'对方已准备':'对方配置中'} · ${list.length} / 6</span><button class="gold" ${locked||list.length>6||left<0||!s.online?'disabled':''} onclick="send('configure',roster.slice())">${locked?'已准备，等待对方':'准备就绪'}</button></section></article>`
+}
+function pickReserve(n){
+ if(playing||s.casting||s.turn!==s.p||s.pending||!s.ap||s.win)return
+ if(!s.deploy.length)return warn('大本营周围没有可部署的空格')
+ swapping=discarding=false;i=c=null;reserveSlot=reserveSlot===n?null:n;render()
+}
+function reservePanel(mine){
+ if(!s.reserve?.length)return ''
+ return `<small>待命部队　 /　 部署 1 行动点</small><div class="slots">${s.reserve.map((t,n)=>`<button class="${reserveSlot===n?'on':''}" ${!mine||t==null||!s.ap||s.pending?'disabled':''} onclick="pickReserve(${n})">${types[t]||'已上场'}</button>`).join('')}</div>${reserveSlot!=null?'<b>选择大本营旁绿色空格 · 再点取消</b>':!s.deploy.length?'大本营周围无空位':''}`
+}
+async function announcement(text,ms){
+ const node=document.createElement('div');node.className='announcement'
+ node.innerHTML='<div class="report"><small>战场通报</small><h2></h2></div>'
+ node.querySelector('h2').textContent=text;document.body.append(node)
+ await delay(ms);node.remove()
+}
+function resultScreen(){
+ if(!s.win||$('outcome'))return
+ const winner=s.win.includes('1')?0:s.win.includes('2')?1:-1
+ const node=document.createElement('div');node.id='outcome';node.className='announcement'
+ node.innerHTML=`<div class="report"><small>战斗结束　 /　 第 ${s.n} 轮</small><h1>${winner<0?'平局':winner===s.p?'胜利':'战败'}</h1>
+ <canvas width="980" height="320" style="width:100%"></canvas>
+ <div class="resultTeams">${[0,1].map(p=>`<b style="color:${p?'#ff9282':'#8dcaff'}">玩家 ${p+1} · ${winner<0?'平局':p===winner?'胜利':'战败'}</b>`).join('')}</div>
+ <button class=gold>查看战场</button></div>`
+ document.body.append(node)
+ node.querySelector('button').onclick=()=>{node.remove();paint()}
+ World.finale(node.querySelector('canvas'),winner)
+}
+function isBuilding(k){return s.bases.includes(k)||s.stars.includes(k)||s.bonus[k]!==undefined}
+let reconAngle=0
+function reconLine(cells,j,angle){
+ const a=angle*Math.PI/12,dx=Math.cos(a),dy=Math.sin(a)
+ const [x,y]=cells[j],band=[]
+ cells.forEach(([u,v],k)=>{
+  const X=(u-x+((v&1)-(y&1))*.5)*Math.sqrt(3),Y=(v-y)*1.5
+  if(Math.abs(X*dy-Y*dx)<=Math.sqrt(3)+1e-7)band.push({k,d:X*dx+Y*dy})
+ })
+ band.sort((a,b)=>a.d-b.d)
+ return {band,dx,dy,start:band[0].d-1.7,end:band.at(-1).d+1.7}
+}
+let discarding=false,turnStamp="",playing=false,seen=0,zoom=1.15,latest,hover=-1
+const biomes=['平原','森林','沙漠','高山']
+function paint(over={},fx=[]){World.draw(over,fx)}
+const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms))
+async function receive(d){
+ if($('facility')&&JSON.stringify([d.u,d.turn,d.pending,d.ap])!==JSON.stringify([s.u,s.turn,s.pending,s.ap]))$('facility').remove()
+ if(!d.u||d.turn!==s.turn||d.win||d.pending||d.ap!==s.ap||d.hand?.length!==s.hand?.length){
+  swapping=discarding=false;$('discardDialog')?.remove()
+ }
+ if(!d.u){terrainLabels=false;turnStamp='';$('turnNotice')?.remove()}
+ latest=d
+ if(playing)return
+ if(!d.u){if(!d.prep||!s.prep)roster=[];$('outcome')?.remove();seen=0;s=d;render();return}
+ if(!s.u){
+  const start=!!s.prep
+  seen=d.events.at(-1)?.id||0;s=d
+  if(d.pending&&(d.pending.kind==='escort'||d.pending.stage===1)){
+   playing=true
+   try{render();await World.engage(d.pending)}
+   finally{playing=false;s=latest;render()}
+   return
+  }
+  if(start){
+   playing=true;render()
+   await announcement('战斗开始',1700)
+   playing=false;turnStamp='';await receive(latest);return
+  }
+  render();if(s.win)resultScreen();return
+ }
+ const won=!s.win&&d.win
+ if(!d.pending)$('veil')?.remove()
+ playing=true
+ try{
+ while(latest.u){
+  let ev=latest.events.find(e=>e.id>seen)
+  if(!ev)break
+  seen=ev.id
+  if(ev.promotion!=null){
+   s=latest
+   if(s.u[ev.promotion]?.level)await World.promote(ev.promotion)
+   continue
+  }
+  if(ev.planes){
+   const after=latest
+   s={...after,u:{...after.u}}
+   for(const k of ev.planes)delete s.u[k]
+   for(const k of ev.planes){
+    if(ev.side!==s.p&&!after.u[k])continue
+    await World.arrival({arrival:{k,p:ev.side,t:3,h:2}})
+    if(after.u[k])s.u[k]=after.u[k]
+   }
+   s=latest
+   continue
+  }
+  if(ev.radar){
+   if(ev.side===s.p){
+    await announcement('指挥卡上限 +1　·　'+(ev.radar-1)+' → '+ev.radar,1450)
+    await announcement('获得指挥卡　·　地毯轰炸 × 1',1550)
+   }else await announcement('敌方占领空军雷达站，手牌上限升至 '+ev.radar+' 张，获得地毯轰炸 × 1',3000)
+   s=latest
+   continue
+  }
+  if(ev.arrival){
+   await World.arrival(ev)
+   s=latest
+   continue
+  }
+  if(ev.skill!=null){
+   $('veil')?.remove()
+   await announcement((ev.side===s.p?'我方':'敌方')+'使用指挥官技能：'+names[ev.skill],3000)
+   continue
+  }
+  if(ev.recon){
+   await World.recon(ev,latest)
+   s=latest
+   continue
+  }
+  if(ev.drop!=null||ev.intercept!=null){
+   if(ev.intercept!=null){
+    const notice=document.createElement('div')
+    notice.id='veil'
+    notice.innerHTML='<div class="report"><small>战机护航</small><h2>'+(s.p===ev.side?'我方派遣战机护航，成功拦截对方打击。':'对方派遣战机护航，打击失败。')+'</h2></div>'
+    document.body.append(notice)
+    await delay(2000)
+    notice.remove()
+   }
+   await World.special(ev.intercept===-1?{...ev,intercept:s.bases[s.p]}:ev)
+   s=latest
+   continue
+  }
+  if(ev.air){
+   await World.airstrike(ev.air,ev.hits)
+   s=latest
+   continue
+  }
+  if(ev.path){
+   await World.march(ev.path)
+   s=latest
+   continue
+  }
+  if(ev.flag!=null){
+   s=latest
+   await World.reward({k:ev.flag,site:ev.flag,flag:true,side:ev.side,amount:0})
+   continue
+  }
+  if(ev.occupied!=null){
+   s=latest
+   await World.reward({site:ev.occupied,k:ev.occupied,empty:true,amount:0})
+   continue
+  }
+  if(ev.grant){
+   s=latest
+   await World.reward(ev.grant)
+   continue
+  }
+  let over={}
+  ev.hits.forEach(h=>over[h.k]=h.v)
+  paint(over)
+  if(ev.hits.length){
+   for(let n=1;n<=22;n++){paint(over,ev.hits.map(h=>({...h,q:n/22})));await delay(32)}
+   for(let h of ev.hits){
+    if(h.left)s.u[h.k]={...h.v,h:h.left}
+    else delete s.u[h.k]
+   }
+   paint()
+  }
+ }
+ if(latest.pending&&(!s.pending||s.pending.kind!==latest.pending.kind)){
+  s=latest
+  await World.engage(s.pending)
+ }
+ }finally{playing=false;s=latest;render();if(won)resultScreen();if(s.casting)send()}
+}
+function movement(v){
+ let t=v.t,f=s.terrain[i],base=[2,2,3,5,4][t]+Number(t<2&&!!v.level),mod=[[0,1,-1,0,0],[0,1,-1,0,0],[1,-1,0,0,0],[0,0,0,0,0],[0,0,0,0,0]][t][f]
+ if(v.tracks)return '坦克 · 断履 '+Math.min(2,v.tracks)+' 回合<br>仅可防守'
+ if(v.para&&v.m&&v.a&&!v.b&&v.fresh)return '伞兵 · 已着陆<br>下一己方回合可行动'
+ if(s.guards.includes(i))return types[t]+' · 驻防中<br>仅可原地防守'
+ return (v.o?v.para?'伞兵':types[t]:'暗棋-'+(v.para?'伞兵':types[t]))+(biomes[f]?' · '+biomes[f]:'')+'<br>'+(v.o?'基础 '+base+'　地形 '+(mod>=0?'+':'')+mod+(v.b?'　行军 +'+v.b:'')+'<br>可移动 '+(base+mod+v.b)+' 格':'暗棋移动 3 格，不能主动攻击<br>青色虚线为本队视野边界')+(v.m?'<br>本回合已移动':'')+(v.a?'<br>本回合已攻击':'')
+}
+function openUnit(){
+ if(playing||s.pending||!s.u[i]||s.u[i].m)return
+ if(s.freeOpen)return send('open')
+ if(!s.ap)return warn('行动点不足')
+ const k=i,d=document.createElement('dialog')
+ d.innerHTML=`<small>部队指令 · 额外翻棋</small><h2>确认翻开这支暗棋？</h2><p>本回合免费次数已用完，将消耗 <b>1 点行动点</b>。</p><p>剩余行动点　${s.ap} → ${s.ap-1}</p><section><button autofocus>取消</button><button class=gold>确认翻开</button></section>`
+ document.body.append(d)
+ d.onclose=()=>d.remove()
+ d.querySelector('button').onclick=()=>d.remove()
+ d.querySelector('.gold').onclick=()=>{d.remove();if(i===k)send('open',k,true)}
+ d.showModal()
+}
+function cardClick(slot){
+ reserveSlot=null
+ if(playing||s.pending||s.turn!==s.p)return
+ if(swapping){swapping=false;return send("reroll",slot)}
+ if(!discarding){if(s.hand[slot]===8)reconAngle=s.p?12:0;i=null;c=c===slot?null:slot;render();return}
+ const d=document.createElement('dialog')
+ d.id='discardDialog'
+ d.innerHTML=`<small>弃牌 · ${slot+1} / ${s.hand.length}</small><h2>弃掉「${names[s.hand[slot]]}」？</h2><p>需花费 1 点行动点，是否确认？</p><p>行动点　${s.ap} → ${s.ap-1}</p><section><button autofocus>取消</button><button class=gold>确认弃牌</button></section>`
+ document.body.append(d)
+ d.onclose=()=>d.remove()
+ d.querySelector('button').onclick=()=>d.remove()
+ d.querySelector('.gold').onclick=()=>{d.remove();send('discard',slot,true)}
+ d.showModal()
+}
+function turnNotice(){
+ const stamp=[s.code,s.n,s.turn].join('/')
+ if(playing||turnStamp===stamp)return
+ turnStamp=stamp
+ $('turnNotice')?.remove()
+ if(s.p!==s.turn||s.win||s.pending)return
+ const el=document.createElement('div')
+ el.id='turnNotice';el.setAttribute('role','status')
+ el.innerHTML=`<small>第 ${s.n} 轮　·　玩家 ${s.p+1}</small><h2>本方回合</h2><b>行动点　${s.ap} / 3</b>`
+ document.body.append(el)
+ setTimeout(()=>el.remove(),1900)
+}
+function battle(){
+ let v=s.u[i],mine=s.turn===s.p&&!s.win&&!s.casting&&s.online,old=document.querySelector('.map')
+ root.innerHTML=`<section class="bar"><div>${escapeText(s.mapName)}　 /　 第 ${s.n} 轮　 <b>${s.win||(s.turn===s.p?'你的回合':'对方回合')}</b>　行动点 <b>${'◆'.repeat(s.ap)+'◇'.repeat(3-s.ap)}</b></div>
+ <div><button aria-pressed="${terrainLabels}" class="${terrainLabels?'on':''}" onclick="if(!playing){terrainLabels=!terrainLabels;render()}">地形文字</button><button onclick="resizeBoard()">全图复位</button><button onclick="World.tilt()">切换视角</button>${s.win?!s.p?'<button onclick="send(\'again\')">返回大厅</button>':'等待主机返回大厅':`<button class=gold ${mine?'':'disabled'} onclick="send('end')">结束回合 →</button>`}</div></section>
+ <div class=layout><div class=map><canvas id=field></canvas><output id=readout style="bottom:auto;top:8px;color:#fff3b8;font-size:16px"></output><output id=scale></output></div>
+ <div class=panel><small>部队指令　 /　 ORDERS</small><p>${swapping?'选择一张手牌免费重抽':discarding?'请选择要弃掉的一张手牌':c!==null?tips[s.hand[c]]+' · 右键取消':v?movement(v)+'<br>视野 '+v.sight+' 格':'选择己方编队<br>黄框移动 · 红框攻击<br>每次消耗一个行动点'}</p>
+ ${v&&!v.o?`<button class=gold onclick="openUnit()" ${v.m||!mine||!s.freeOpen&&!s.ap?'disabled':''}>${v.m?'已移动，不能翻开':s.freeOpen?'免费翻开':s.ap?'翻开 · 1 行动点':'翻开需要 1 行动点'}</button>`:''}
+ ${reservePanel(mine)}
+ ${v?stats(v):''}<small>指挥卡　 /　 ${s.hand.length} / ${s.cap} 张 · 牌池 ${s.remaining}</small>
+${s.hand.map((k,n)=>`<button title="${tips[k]}" class="${c===n?'on':''}" ${!mine||(!discarding&&!swapping&&k===2)?'disabled':''} onclick="cardClick(${n})">${swapping?'重抽 · ':discarding?'弃掉 · ':''}${names[k]}<em>${['移动 +2','单体','响应','范围','步兵','坦克','揭示','16 格起','3 回合'][k]}</em></button>`).join('')}
+ <button id=discard class="${discarding?'on':''}" ${!mine||!s.ap||!s.hand.length?'disabled':''} onclick="if(!playing){swapping=false;discarding=!discarding;i=c=reserveSlot=null;render()}">${discarding?'取消弃牌':'弃牌 · 1 行动点'}</button>
+ <button id=reroll class="${swapping?'on':''}" ${!mine||s.rerolled||!s.hand.length||s.pending?'disabled':''} onclick="if(!playing){swapping=!swapping;discarding=false;i=c=reserveSlot=null;render()}">${swapping?'取消换牌':s.rerolled?'本回合已换牌':'每回合免费换牌1次'}</button>
+ ${s.scanTurns?.length?'<small>飞机侦察 · 剩余己方回合</small>'+s.scanTurns.join(' / ')+'<br>':''}
+ <small>战报　 /　 LOG</small>${s.log.slice(0,3).join('<br>')}</div></div>
+ <aside>🔵 玩家 1　 🔴 玩家 2　　${s.stars.length?"★ 同时占领全部 "+s.stars.length+" 处要地":"无战略要地"}　 /　 ⚑ 占领敌方基地　 /　 全歼敌军　　 高山禁止通行</aside>
+ <details><summary>试玩规则与判定</summary>战斗歼敌升一星，最高三星，每星结算 +1。步兵、伞兵及反坦克兵首次升级后基础移动力为 3，侦察兵不升级。双方 5 分钟未操作将自动关闭房间。<br>黑格为战争迷雾，离开视野后重新隐藏。暗棋视野 3 格，明棋视野等于当前移动力，侦察兵固定 6 格。高山、大本营、战略要地及中立设施始终可见。<br>每回合共享三个行动点。每支部队最多移动一次、攻击一次，攻击后不能移动。每回合首次主动翻棋免费，此后每次消耗 1 行动点。已移动的部队不能主动翻棋，暗棋移动力为 3，不能主动攻击，遭明棋攻击或定向侦察时翻明。明棋飞机可以越过其他部队。待命部队消耗 1 行动点部署在己方大本营相邻空地，以明棋上场，当回合可行动。先移动到目标相邻格，下一己方回合花 1 行动点占领空置的要地、设施或敌方大本营。己方大本营不可驻扎。只有地面明棋可以占领建筑或要地，驻军只能防守。每次占领时依次发放增益。战斗机不能占领。驻军免疫敌方指挥官技能，阵亡后设施恢复中立。精准打击、定向侦察和地毯轰炸仅可选择可见的非建筑、非要地格，范围伤害不影响双方驻军。精准打击和地毯轰炸的范围为己方大本营 6 格或已翻开侦察兵 4 格内。飞机侦察可跨越迷雾，滚轮每次调整 15°，航线视野持续 3 个己方回合，可叠加多条航线。双方共用 30 张牌，抽完重新洗牌。每回合抽一张，初始上限四张，每回合可免费换一张，可花 1 行动点弃一张手牌，护航由防守方选择。后手回合结束时结算，双方同时达成目标则平局。</details>`
+ World.mount(!old)
+ if(v)World.portrait($('preview'),v.t,v.p,v.level)
+ if(!playing)showPending()
+ turnNotice()
+ paint()
+}
+function resizeBoard(){World.reset()}
+function portrait(el,t){World.portrait(el,t)}
+function stats(v){
+ let t=v.t,f=s.terrain[i]
+ return `<div class=stats><canvas id=preview width=120 height=120></canvas><small>${v.level?'<b style="color:#ffcf55">'+'★'.repeat(v.level)+'　结算 +'+v.level+'</b><br>':''}攻击 · ${v.para?'伞兵':types[t]}</small><b>${'⚄'.repeat([1,1,3,2,1][t])}</b><br>${['基础 1 骰，无克制加成','对坦克攻守均 2 骰 +3，必定断履两回合<br>其余 1 骰<br>进攻战机 −2','对所有兵种 3 骰','进攻步兵、反坦克兵 +3','射程 1–4 格 · 1 骰'][t]}<br><small>${v.o?'地形效果':'翻明后地形效果'}</small>${t===2?'平原　移动 +1，攻守 +2<br>森林　移动 −1，攻守 −1 骰<br>沙漠　无修正':t<2?'平原　无修正<br>森林　移动 +1<br>沙漠　移动 −1':'平原、森林、沙漠　无修正'}<br>高山　禁止通行<br>建筑、要地　无地形修正</div>`
+}
+async function showPending(){
+ let e=s.pending
+ const phase=JSON.stringify([s.code,s.n,s.turn,e])
+ if(e&&$('veil')?.phase===phase)return
+ $('veil')?.remove()
+ if(!e)return
+ let veil=document.createElement('div');veil.id='veil';veil.phase=phase;document.body.append(veil)
+ let mine=s.turn===s.p
+ if(e.kind==='escort'){
+  veil.className='escort'
+  let [x,y]=s.cells[e.j]||[]
+  veil.innerHTML=`<div class=report><small>战机护航</small><h2>${names[e.card]} · ${e.j==null?'迷雾区域':'第 '+(y+1)+' 行，第 '+(x+1)+' 列'}</h2>${mine?'等待对方回应…':`<p>${e.card===1?'目标损失 3 点生命':'目标及邻格双方地面明棋各损失 2 点生命，双方驻军免疫'}</p>是否打出战机护航，抵消这次打击？<footer><button onclick="send('pass')">保留护航</button><button class=gold onclick="send('block')">打出护航</button></footer>`}</div>`
+  return
+ }
+ let step=e.stage,raw=e.dice?.map(arr=>arr.reduce((a,b)=>a+b,0))
+ veil.innerHTML=`<div class=report><small>0${step}　/　03　 ·　${['','交战双方','逐骰判定','修正与结算'][step]}</small><div class=sides>${e.units.map((t,n)=>`<div style="color:${mine!==!!n?'#84c7ff':'#ff8a78'}">${step===1?'<canvas width=120 height=120></canvas>':''}${['攻','守'][n]} · ${types[t]??"迷雾中的敌军"}<div id="faces${n}"></div></div>`).join('<b>VS</b>')}</div><h2 id=score></h2><div id=reason></div><footer id=prompt></footer></div>`
+ let score=$('score'),reason=$('reason'),prompt=$('prompt')
+ if(step===1)veil.querySelectorAll('canvas').forEach((el,n)=>e.units[n]>=0?World.portrait(el,e.units[n],n?1-s.turn:s.turn,e.levels?.[n]):el.remove())
+ else{
+  for(let n=0;n<2;n++)for(let x of e.dice[n]){
+   if(!veil.isConnected)return
+   let f=document.createElement('span');f.className='face';$('faces'+n).append(f)
+   if(step===2){
+    f.classList.add('spin')
+    for(let k=0;k<6;k++){f.textContent='⚀⚁⚂⚃⚄⚅'[Math.floor(Math.random()*6)];await delay(68)}
+    f.classList.remove('spin')
+   }
+   f.textContent=' ⚀⚁⚂⚃⚄⚅'[x]
+  }
+  score.textContent='原始点数　'+raw.join(' ： ')
+  if(step===3){
+   reason.textContent=e.notes?'攻方 '+e.notes[0]+'　｜　守方 '+e.notes[1]:''
+   await delay(720)
+   let [x,y]=e.scores
+   score.textContent='最终点数　'+x+' ： '+y
+   reason.textContent+='　·　'+(x===y?'平局，无伤害':(x>y?'守方':'攻方')+'损失 '+Math.abs(x-y)+' 点生命')
+  }
+ }
+ prompt.textContent=mine?'点击任意位置'+['','开始掷骰','查看修正','关闭并应用伤害'][step]:'等待进攻方继续…'
+ if(mine)veil.onclick=()=>send('next')
+}
+const siteNames=['兵工厂','坦克工厂','空军指挥部','空军雷达站']
+const rewards=['己方所有已翻开的步兵和反坦克兵生命 +3','己方所有已翻开的坦克生命 +1','己方后排随机空格增援两支战斗机，满员时向前顺延','指挥卡上限永久 +1，立即获得地毯轰炸 × 1']
+function siteTip(k){
+ $('facility')?.remove()
+ const d=document.createElement('dialog'),v=s.u[k],held=s.guards.includes(k),b=s.bonus[k],mine=s.turn===s.p&&!s.win&&!s.casting&&s.online
+ d.id='facility'
+ d.style.cssText='width:min(450px,94vw);border-radius:10px;padding:22px;box-shadow:0 18px 70px #0009'
+ d.innerHTML=`<section><strong style="font-size:23px">${siteNames[b]}</strong><button aria-label="关闭">×</button></section>
+ <b>${held?'玩家 '+(v.p+1)+' 驻防':'中立 · 未占领'}</b>
+ <p>${'每次占领触发'} · ${rewards[b]}</p>
+ <div id=troop></div>
+ <aside>地面明棋占领后只能原地防守，免疫敌方指挥官技能。驻军阵亡后需另花 1 行动点进入。</aside>`
+ document.body.append(d)
+ d.onclose=()=>d.remove()
+ d.onclick=e=>{if(e.target===d&&e.clientX<d.getBoundingClientRect().left)d.close()}
+ const strategic=s.stars.includes(k),hq=s.bases.includes(k)
+ if(strategic)d.innerHTML=`<section><strong style="font-size:23px">★ ${s.customMap?'第 '+(s.stars.indexOf(k)+1)+' 处':['北部','中部','南部'][s.stars.indexOf(k)]}战略要地</strong><button aria-label="关闭">×</button></section>
+ <p>同时占领全部 ${s.stars.length} 个战略要地即可获胜。后手方（玩家 2）回合结束时统一结算，届时必须仍控制全部要地。</p>
+ <b>${v?'玩家 '+(v.p+1)+' 控制':'无人占领'}</b><aside>蓝方 ${s.stars.filter(j=>s.u[j]?.p===0).length} / ${s.stars.length}　　红方 ${s.stars.filter(j=>s.u[j]?.p===1).length} / ${s.stars.length}</aside><div id=troop></div><aside>地面明棋占领后只能驻防，免疫敌方指挥官技能。</aside>`
+ if(hq)d.innerHTML='<section><strong>'+(k===s.bases[s.p]?'己方':'敌方')+'大本营</strong><button>×</button></section><aside>'+(k===s.bases[s.p]?'己方不可驻扎，请在周围部署部队。':'地面明棋先移动至相邻格，下一己方回合花 1 行动点占领，保持到后手方回合结束即可获胜。')+'</aside><div id=troop></div>'
+ d.querySelector('button').onclick=()=>d.close()
+ if(held){
+  const row=d.querySelector('#troop')
+  row.style.cssText='background:#0f191b;padding:10px;border-left:4px solid '+(v.p?'#d35a47':'#3997dc')
+  row.innerHTML='<div>'+types[v.t]+' · 驻军</div>'
+  let model=document.createElement('canvas');model.width=model.height=120
+  World.portrait(model,v.t,v.p,v.level)
+  for(let n=0;n<v.h;n++){
+   const copy=document.createElement('canvas');copy.width=copy.height=120
+   copy.style.width=v.t<2?'48px':'76px';copy.getContext('2d').drawImage(model,0,0)
+   row.append(copy)
+  }
+ }else if(v&&!strategic&&!hq)d.querySelector('#troop').textContent='格内有暗棋，翻开后方可驻防'
+ function action(label,fn){
+  let button=document.createElement('button');button.className='gold';button.textContent=label
+  button.onclick=()=>{d.close();fn()};d.append(button)
+ }
+ if(mine){
+  if(c!==null){if(![1,3,6].includes(s.hand[c]))action('使用'+names[s.hand[c]],()=>pick(k))}
+  else if(v?.p===s.p)action('选择'+(held?'驻军':v.o?types[v.t]:'暗棋'),()=>{i=k;render()})
+  else if(s.u[i]&&!s.guards.includes(i)){
+   if(v&&s.u[i].attack.includes(k))action('攻击 · 1 行动点',()=>pick(k))
+   if(!v&&k!==s.bases[s.p]){
+    const u=s.u[i],reason=u.tracks?'断履期间无法占领。':!u.adj.includes(k)?'请先移动到相邻格，下一回合占领。':u.m||u.a?'这支部队已行动，请等下一回合。':!u.o?'请先翻开部队。':u.t===3?'战斗机无法驻防。':!s.ap?'行动点不足。':''
+    if(reason)d.querySelector('aside').append(' '+reason)
+    else action('占领 · 1 行动点',()=>send('occupy',k))
+   }
+  }
+ }
+ d.showModal()
+}
+
+</script><script>
+const atlas={"cells":[[2,2],[3,2],[4,2],[5,2],[6,2],[7,2],[8,2],[9,2],[10,2],[11,2],[12,2],[13,2],[14,2],[15,2],[16,2],[17,2],[1,3],[2,3],[3,3],[4,3],[5,3],[6,3],[7,3],[8,3],[9,3],[10,3],[11,3],[12,3],[13,3],[14,3],[15,3],[16,3],[17,3],[18,3],[0,4],[1,4],[2,4],[3,4],[4,4],[5,4],[6,4],[7,4],[8,4],[9,4],[10,4],[11,4],[12,4],[13,4],[14,4],[15,4],[16,4],[17,4],[18,4],[19,4],[0,5],[1,5],[2,5],[3,5],[4,5],[5,5],[6,5],[7,5],[8,5],[9,5],[10,5],[11,5],[12,5],[13,5],[14,5],[15,5],[16,5],[17,5],[18,5],[19,5],[20,5],[0,6],[1,6],[2,6],[3,6],[4,6],[5,6],[6,6],[7,6],[8,6],[9,6],[10,6],[11,6],[12,6],[13,6],[14,6],[15,6],[16,6],[17,6],[18,6],[19,6],[20,6],[0,7],[1,7],[2,7],[3,7],[4,7],[5,7],[6,7],[7,7],[8,7],[9,7],[10,7],[11,7],[12,7],[13,7],[14,7],[15,7],[16,7],[17,7],[18,7],[19,7],[20,7],[0,8],[1,8],[2,8],[3,8],[4,8],[5,8],[6,8],[7,8],[8,8],[9,8],[10,8],[11,8],[12,8],[13,8],[14,8],[15,8],[16,8],[17,8],[18,8],[19,8],[20,8],[0,9],[1,9],[2,9],[3,9],[4,9],[5,9],[6,9],[7,9],[8,9],[9,9],[10,9],[11,9],[12,9],[13,9],[14,9],[15,9],[16,9],[17,9],[18,9],[19,9],[1,10],[2,10],[3,10],[4,10],[5,10],[6,10],[7,10],[8,10],[9,10],[10,10],[11,10],[12,10],[13,10],[14,10],[15,10],[16,10],[17,10],[18,10],[2,11],[3,11],[4,11],[5,11],[6,11],[7,11],[8,11],[9,11],[10,11],[11,11],[12,11],[13,11],[14,11],[15,11],[16,11],[17,11],[1,1],[2,1],[3,1],[4,1],[5,1],[6,1],[7,1],[8,1],[9,1],[10,1],[11,1],[12,1],[13,1],[14,1],[15,1],[16,1],[17,1],[18,1],[1,2],[18,2],[19,2],[0,3],[19,3],[20,4],[20,9],[0,10],[19,10],[1,11],[18,11],[19,11],[1,12],[2,12],[3,12],[4,12],[5,12],[6,12],[7,12],[8,12],[9,12],[10,12],[11,12],[12,12],[13,12],[14,12],[15,12],[16,12],[17,12],[18,12],[0,1],[1,0],[2,0],[3,0],[4,0],[5,0],[6,0],[7,0],[8,0],[9,0],[10,0],[11,0],[12,0],[13,0],[14,0],[15,0],[16,0],[17,0],[18,0],[19,0],[0,13],[1,13],[2,13],[3,13],[4,13],[5,13],[6,13],[7,13],[8,13],[9,13],[10,13],[11,13],[12,13],[13,13],[14,13],[15,13],[16,13],[17,13],[18,13],[19,12]],"terrain":[0,0,0,3,3,0,1,1,1,2,2,2,0,0,0,0,0,0,0,0,3,0,4,1,1,1,2,2,2,2,0,0,0,0,0,0,0,0,0,0,3,1,1,1,1,2,2,4,3,3,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,2,2,1,2,0,0,0,0,0,0,0,4,0,0,0,0,1,1,1,0,4,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,1,1,1,1,0,0,0,0,4,0,0,0,0,0,0,0,2,1,2,2,2,2,1,1,1,0,0,0,0,0,0,0,0,0,0,0,3,3,2,2,4,1,1,1,1,3,0,0,0,0,0,0,0,0,0,0,2,2,2,2,1,1,1,0,0,3,0,0,0,0,0,0,0,0,2,2,2,1,1,1,0,0,0,0,0,0,0,0,4,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,0,0,0,0,3,4,0,0,0],"adj":[[1,16,17,192,193,210],[0,2,17,18,193,194],[1,3,18,19,194,195],[2,4,19,20,195,196],[3,5,20,21,196,197],[4,6,21,22,197,198],[5,7,22,23,198,199],[6,8,23,24,199,200],[7,9,24,25,200,201],[8,10,25,26,201,202],[9,11,26,27,202,203],[10,12,27,28,203,204],[11,13,28,29,204,205],[12,14,29,30,205,206],[13,15,30,31,206,207],[14,31,32,207,208,211],[0,17,35,36,210,213],[0,1,16,18,36,37],[1,2,17,19,37,38],[2,3,18,20,38,39],[3,4,19,21,39,40],[4,5,20,22,40,41],[5,6,21,23,41,42],[6,7,22,24,42,43],[7,8,23,25,43,44],[8,9,24,26,44,45],[9,10,25,27,45,46],[10,11,26,28,46,47],[11,12,27,29,47,48],[12,13,28,30,48,49],[13,14,29,31,49,50],[14,15,30,32,50,51],[15,31,33,51,52,211],[32,52,53,211,212,214],[35,54,213],[16,34,36,54,55,213],[16,17,35,37,55,56],[17,18,36,38,56,57],[18,19,37,39,57,58],[19,20,38,40,58,59],[20,21,39,41,59,60],[21,22,40,42,60,61],[22,23,41,43,61,62],[23,24,42,44,62,63],[24,25,43,45,63,64],[25,26,44,46,64,65],[26,27,45,47,65,66],[27,28,46,48,66,67],[28,29,47,49,67,68],[29,30,48,50,68,69],[30,31,49,51,69,70],[31,32,50,52,70,71],[32,33,51,53,71,72],[33,52,72,73,214,215],[34,35,55,75,76],[35,36,54,56,76,77],[36,37,55,57,77,78],[37,38,56,58,78,79],[38,39,57,59,79,80],[39,40,58,60,80,81],[40,41,59,61,81,82],[41,42,60,62,82,83],[42,43,61,63,83,84],[43,44,62,64,84,85],[44,45,63,65,85,86],[45,46,64,66,86,87],[46,47,65,67,87,88],[47,48,66,68,88,89],[48,49,67,69,89,90],[49,50,68,70,90,91],[50,51,69,71,91,92],[51,52,70,72,92,93],[52,53,71,73,93,94],[53,72,74,94,95,215],[73,95,215],[54,76,96],[54,55,75,77,96,97],[55,56,76,78,97,98],[56,57,77,79,98,99],[57,58,78,80,99,100],[58,59,79,81,100,101],[59,60,80,82,101,102],[60,61,81,83,102,103],[61,62,82,84,103,104],[62,63,83,85,104,105],[63,64,84,86,105,106],[64,65,85,87,106,107],[65,66,86,88,107,108],[66,67,87,89,108,109],[67,68,88,90,109,110],[68,69,89,91,110,111],[69,70,90,92,111,112],[70,71,91,93,112,113],[71,72,92,94,113,114],[72,73,93,95,114,115],[73,74,94,115,116],[75,76,97,117,118],[76,77,96,98,118,119],[77,78,97,99,119,120],[78,79,98,100,120,121],[79,80,99,101,121,122],[80,81,100,102,122,123],[81,82,101,103,123,124],[82,83,102,104,124,125],[83,84,103,105,125,126],[84,85,104,106,126,127],[85,86,105,107,127,128],[86,87,106,108,128,129],[87,88,107,109,129,130],[88,89,108,110,130,131],[89,90,109,111,131,132],[90,91,110,112,132,133],[91,92,111,113,133,134],[92,93,112,114,134,135],[93,94,113,115,135,136],[94,95,114,116,136,137],[95,115,137],[96,118,138],[96,97,117,119,138,139],[97,98,118,120,139,140],[98,99,119,121,140,141],[99,100,120,122,141,142],[100,101,121,123,142,143],[101,102,122,124,143,144],[102,103,123,125,144,145],[103,104,124,126,145,146],[104,105,125,127,146,147],[105,106,126,128,147,148],[106,107,127,129,148,149],[107,108,128,130,149,150],[108,109,129,131,150,151],[109,110,130,132,151,152],[110,111,131,133,152,153],[111,112,132,134,153,154],[112,113,133,135,154,155],[113,114,134,136,155,156],[114,115,135,137,156,157],[115,116,136,157,216],[117,118,139,158,217],[118,119,138,140,158,159],[119,120,139,141,159,160],[120,121,140,142,160,161],[121,122,141,143,161,162],[122,123,142,144,162,163],[123,124,143,145,163,164],[124,125,144,146,164,165],[125,126,145,147,165,166],[126,127,146,148,166,167],[127,128,147,149,167,168],[128,129,148,150,168,169],[129,130,149,151,169,170],[130,131,150,152,170,171],[131,132,151,153,171,172],[132,133,152,154,172,173],[133,134,153,155,173,174],[134,135,154,156,174,175],[135,136,155,157,175,218],[136,137,156,216,218],[138,139,159,217,219],[139,140,158,160,176,219],[140,141,159,161,176,177],[141,142,160,162,177,178],[142,143,161,163,178,179],[143,144,162,164,179,180],[144,145,163,165,180,181],[145,146,164,166,181,182],[146,147,165,167,182,183],[147,148,166,168,183,184],[148,149,167,169,184,185],[149,150,168,170,185,186],[150,151,169,171,186,187],[151,152,170,172,187,188],[152,153,171,173,188,189],[153,154,172,174,189,190],[154,155,173,175,190,191],[155,156,174,191,218,220],[159,160,177,219,223,224],[160,161,176,178,224,225],[161,162,177,179,225,226],[162,163,178,180,226,227],[163,164,179,181,227,228],[164,165,180,182,228,229],[165,166,181,183,229,230],[166,167,182,184,230,231],[167,168,183,185,231,232],[168,169,184,186,232,233],[169,170,185,187,233,234],[170,171,186,188,234,235],[171,172,187,189,235,236],[172,173,188,190,236,237],[173,174,189,191,237,238],[174,175,190,220,238,239],[0,193,210,240,241,242],[0,1,192,194,242,243],[1,2,193,195,243,244],[2,3,194,196,244,245],[3,4,195,197,245,246],[4,5,196,198,246,247],[5,6,197,199,247,248],[6,7,198,200,248,249],[7,8,199,201,249,250],[8,9,200,202,250,251],[9,10,201,203,251,252],[10,11,202,204,252,253],[11,12,203,205,253,254],[12,13,204,206,254,255],[13,14,205,207,255,256],[14,15,206,208,256,257],[15,207,209,211,257,258],[208,211,212,258,259],[0,16,192,213,240],[15,32,33,208,209,212],[33,209,211,214],[16,34,35,210],[33,53,212,215],[53,73,74,214],[137,157],[138,158],[156,157,175,220,221],[158,159,176,222,223],[175,191,218,221,239,279],[218,220,279],[219,223,260,261],[176,219,222,224,261,262],[176,177,223,225,262,263],[177,178,224,226,263,264],[178,179,225,227,264,265],[179,180,226,228,265,266],[180,181,227,229,266,267],[181,182,228,230,267,268],[182,183,229,231,268,269],[183,184,230,232,269,270],[184,185,231,233,270,271],[185,186,232,234,271,272],[186,187,233,235,272,273],[187,188,234,236,273,274],[188,189,235,237,274,275],[189,190,236,238,275,276],[190,191,237,239,276,277],[191,220,238,277,278,279],[192,210,241],[192,240,242],[192,193,241,243],[193,194,242,244],[194,195,243,245],[195,196,244,246],[196,197,245,247],[197,198,246,248],[198,199,247,249],[199,200,248,250],[200,201,249,251],[201,202,250,252],[202,203,251,253],[203,204,252,254],[204,205,253,255],[205,206,254,256],[206,207,255,257],[207,208,256,258],[208,209,257,259],[209,258],[222,261],[222,223,260,262],[223,224,261,263],[224,225,262,264],[225,226,263,265],[226,227,264,266],[227,228,265,267],[228,229,266,268],[229,230,267,269],[230,231,268,270],[231,232,269,271],[232,233,270,272],[233,234,271,273],[234,235,272,274],[235,236,273,275],[236,237,274,276],[237,238,275,277],[238,239,276,278],[239,277,279],[220,221,239,278]],"stars":[195,85,276],"bases":[76,115],"bonus":{"22":0,"47":1,"147":2,"270":3}}
+function decodeMap(doc,grid){
+ if(!doc||typeof doc.name!=='string'||!doc.name.trim()||doc.name.length>32||!Array.isArray(doc.tiles)||doc.tiles.length!==grid.cells.length)throw Error('地图格式或名称无效')
+ const cells=[],terrain=[],stars=[],bases=[-1,-1],bonus={},spawn=[],idx=new Map()
+ doc.tiles.forEach((tile,key)=>{
+  if(tile===null)return
+  if(!Array.isArray(tile)||tile.length!==2||!tile.every(Number.isInteger))throw Error('地块格式错误')
+  const [t,o]=tile,k=cells.length
+  if(t<0||t>3||o<0||o>19||t===3&&o)throw Error('高山上不能放置建筑或部队')
+  idx.set(key,k);cells.push(grid.cells[key]);terrain.push(o>0&&o<=7?4:t)
+  if(o>0&&o<5)bonus[k]=o-1
+  if(o===5||o===6){
+   if(bases[o-5]>=0)throw Error('每方只能有一个大本营')
+   bases[o-5]=k
+  }
+  if(o===7)stars.push(k)
+  if(o>=8)spawn.push([k,Math.floor((o-8)/6),(o-8)%6])
+ })
+ if(bases.includes(-1))throw Error('请放置蓝方和红方大本营')
+ if(![0,1].every(p=>spawn.some(a=>a[1]===p)))throw Error('双方至少各部署一支部队')
+ const adj=Array.from(idx.keys(),i=>grid.adj[i].filter(j=>idx.has(j)).map(j=>idx.get(j)))
+ return {map:{cells,terrain,stars,bases,bonus,adj},spawn}
+}
+
+const escapeText=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const shelfKey='front.maps.v1'
+function libraryMaps(){try{return JSON.parse(localStorage.getItem(shelfKey)||'[]')}catch{return []}}
+let selectedMap=null,editor=null
+function landing(){
+ root.innerHTML=`<article class="entry home"><canvas id="bannerMap" width="860" height="238"></canvas><small>战术指挥部　 /　 1942</small><h1>二战风云</h1><p>${gameMode}　 ·　 六角战棋</p>
+ <button class="gold" onclick="chooseMap()">开始游戏</button><button onclick="editMap()">地图编辑器</button></article>`
+ const ctx=$('bannerMap').getContext('2d')
+ ctx.fillStyle='#14272a';ctx.fillRect(0,0,860,238)
+ atlas.cells.forEach(([x,y],k)=>{
+  const X=20+(x+(y&1)*.5)*40,Y=y*34-100
+  ctx.beginPath()
+  for(let j=0;j<6;j++)ctx.lineTo(X+22*Math.sin(j*Math.PI/3),Y+22*Math.cos(j*Math.PI/3))
+  ctx.fillStyle=['#617048','#324d3c','#a68350','#655f53','#d5b875'][atlas.terrain[k]];ctx.fill()
+  if(atlas.terrain[k]===1||atlas.terrain[k]===3){
+   ctx.fillStyle=atlas.terrain[k]===1?'#1b352c':'#b2a686'
+   ctx.beginPath();ctx.moveTo(X-13,Y+9);ctx.lineTo(X,Y-13);ctx.lineTo(X+13,Y+9);ctx.fill()
+  }
+ })
+ ctx.strokeStyle='#ffedbd';ctx.lineWidth=3;ctx.setLineDash([10,7]);ctx.beginPath();ctx.moveTo(120,138);ctx.lineTo(240,70);ctx.lineTo(420,104);ctx.lineTo(640,170);ctx.lineTo(740,104);ctx.stroke()
+ for(const [x,y,color] of [[120,138,'#2c85ba'],[420,104,'#d8a54a'],[740,104,'#be4938']]){
+  ctx.setLineDash([]);ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,17,0,Math.PI*2);ctx.fill();ctx.stroke()
+ }
+}
+function chooseMap(id){
+ editor=null;s={};i=c=null;hover=-1
+ const maps=libraryMaps()
+ root.innerHTML=`<article class="entry"><small>${gameMode}　 /　 部署</small><h2>选择地图</h2>
+ <select id="maps" aria-label="选择地图"><option value="">北非战场 · 官方</option></select>
+ <canvas id="mini" width="760" height="252"></canvas><div id="summary"></div>
+ <div id="manage"><button onclick="editMap(selectedMap)">编辑</button><button onclick="exportMap()">导出</button></div>
+ <button class="gold" id="createRoom" onclick="send('create')">创建房间</button>
+ <p>加入好友的房间</p><input id=code maxlength=6 placeholder="输入六位房间码"><button onclick="send('join')">加入房间</button>
+ <footer><button onclick="landing()">返回</button><button onclick="document.getElementById('importFile').click()">导入地图</button><input type=file hidden id=importFile accept=".json" onchange="importMap(this)"></footer></article>`
+ for(const doc of maps)$('maps').add(new Option(doc.name,doc.id))
+ $('maps').value=id||''
+ $('maps').onchange=()=>{
+  selectedMap=maps.find(m=>m.id===$('maps').value)||null
+  $('manage').hidden=!selectedMap
+  const tiles=selectedMap?.tiles||atlas.terrain.map((t,k)=>[t,atlas.bases.includes(k)?5+atlas.bases.indexOf(k):atlas.stars.includes(k)?7:atlas.bonus[k]!=null?1+atlas.bonus[k]:0])
+  const ctx=$('mini').getContext('2d')
+  ctx.clearRect(0,0,760,252)
+  tiles.forEach((tile,k)=>{
+   if(!tile)return
+   let [x,y]=atlas.cells[k],X=85+(x+(y&1)*.5)*29,Y=15+y*17
+   let [t,o]=tile
+   ctx.fillStyle=o===5||o>=8&&o<14?'#55aeff':o===6||o>=14?'#ff7867':o===7?'#ffca5b':o?'#eee4c2':['#829552','#365d43','#dbab62','#988d7c'][t]
+   ctx.beginPath()
+   for(let j=0;j<6;j++)ctx.lineTo(X+15.8*Math.sin(j*Math.PI/3),Y+10.7*Math.cos(j*Math.PI/3))
+   ctx.fill()
+  })
+  let error=''
+  if(selectedMap)try{decodeMap(selectedMap,atlas)}catch(e){error=e.message}
+  $('createRoom').disabled=!!error
+  $('summary').textContent=error?'草稿 · '+error:tiles.filter(Boolean).length+' 格　 /　 '+tiles.filter(t=>t?.[1]===7).length+' 处战略要地'
+ }
+ $('maps').onchange()
+ $('code').onkeydown=e=>{if(e.key==='Enter')send('join')}
+}
+function exportMap(){
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(selectedMap)],{type:'application/json'}))
+ a.download=selectedMap.name+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+async function importMap(el){
+ try{
+  const file=el.files[0];if(!file)return
+  if(file.size>16000)throw Error('地图文件过大')
+  const doc=JSON.parse(await file.text())
+  try{decodeMap(doc,atlas)}catch(e){if(!['请放置蓝方和红方大本营','双方至少各部署一支部队'].includes(e.message))throw e}
+  editMap({name:doc.name,tiles:doc.tiles})
+ }catch(e){warn('导入失败 · '+e.message)}
+}
+function editMap(doc){
+ editor={id:doc?.id,tiles:doc?.tiles.slice()||atlas.cells.map(()=>null),tool:0,side:0,undo:[],redo:[],dirty:false}
+ i=c=null;hover=-1
+ root.innerHTML=`<section class="bar"><button onclick="exitEditor()">← 返回</button><input id="mapTitle" maxlength=32 placeholder="输入地图名称" oninput="editor.dirty=true"><div><button id=undo onclick="historyStep('undo')">撤销</button><button id=redo onclick="historyStep('redo')">重做</button><button class=gold onclick="saveMap()">保存地图</button>${doc?.id?'<button onclick="saveMap(true)">另存为</button>':''}</div></section>
+ <div class="layout workshop"><div class="map"><canvas id=field></canvas><output id=readout style="top:8px;bottom:auto"></output><output id=scale></output></div>
+ <aside class="palette"><small>地图编辑器</small><div id="counts"></div><div id=tools></div><p>左键放置 · 滚轮缩放 · 拖动平移<br>建筑和部队放在可通行地块上。<br>未铺设的格子不会进入对局。<br>保存到本浏览器，可在地图选择页导出。</p></aside></div>`
+ $('mapTitle').value=doc?.name||''
+ palette();editorView(-1);World.mount(true);World.draw()
+}
+function palette(){
+ const {side,tool}=editor
+ const buttons=(labels,offset)=>labels.map((label,n)=>`<button class="${tool===offset+n?'on':''}" onclick="editor.tool=${offset+n};palette()">${label}</button>`).join('')
+ $('tools').innerHTML=`<h4>地形块</h4>${buttons(['平原','森林','沙漠','高山'],0)}<button onclick="fillPlain()">空格填平原</button>
+ <h4>建筑与目标</h4>${buttons(['兵工厂','坦克工厂','空军指挥部','空军雷达站','蓝方大本营','红方大本营','战略要地'],5)}
+ <h4>初始部队 · 暗棋</h4>${['蓝方','红方'].map((name,n)=>`<button style="border-color:${n?'#ff836e':'#62b8ff'}" class="${side===n?'on':''}" onclick="editor.side=${n};editor.tool=12+${n}*6;palette()">${name}</button>`).join('')}<br>${buttons([...types,'伞兵'],12+side*6)}
+ <h4>修整</h4>${buttons(['移除物件','移除整格'],24)}`
+}
+function placement(k){
+ const {tiles,tool}=editor,old=tiles[k],next=tiles.slice(),obj=tool-4
+ if(tool===25)next[k]=null
+ else if(tool===24){if(old)next[k]=[old[0],0]}
+ else if(tool<4){
+  if(tool===3&&old?.[1])return '请先移除物件'
+  next[k]=[tool,old?.[1]||0]
+ }else{
+  if(!old||old[0]===3)return '请先铺设可通行的地形块'
+  if(obj===5||obj===6){
+   const from=tiles.findIndex(t=>t?.[1]===obj)
+   if(from>=0)next[from]=[tiles[from][0],0]
+  }
+  next[k]=[old[0],obj]
+ }
+ return next
+}
+function editorView(k){
+ const draft=k<0?editor.tiles:placement(k),ok=Array.isArray(draft),tiles=ok?draft:editor.tiles
+ s={editing:true,cells:atlas.cells,terrain:[],bonus:{},bases:[-1,-1],stars:[],u:{},guards:[],hand:[],p:0,invalid:!ok}
+ tiles.forEach((tile,n)=>{
+  if(!tile){s.terrain.push(-2);return}
+  const [t,o]=tile
+  s.terrain.push(o>0&&o<=7?4:t)
+  if(o>0&&o<5)s.bonus[n]=o-1
+  if(o===5||o===6)s.bases[o-5]=n
+  if(o===7)s.stars.push(n)
+  if(o>=8){let type=(o-8)%6;s.u[n]={p:Math.floor((o-8)/6),o:true,t:type===5?0:type,h:[10,5,3,2,3,5][type],para:type===5}}
+ })
+ $('counts').textContent=editor.tiles.filter(Boolean).length+' / 280 格　·　蓝 '+editor.tiles.filter(t=>t&&t[1]>=8&&t[1]<14).length+'　红 '+editor.tiles.filter(t=>t&&t[1]>=14).length
+ for(const key of ['undo','redo'])$(key).disabled=!editor[key].length
+ World.draw()
+}
+function commitTiles(next){
+ if(typeof next==='string')return warn(next)
+ if(JSON.stringify(next)===JSON.stringify(editor.tiles))return
+ editor.undo.push(editor.tiles);editor.redo=[];editor.tiles=next;editor.dirty=true;editorView(-1)
+}
+function fillPlain(){commitTiles(editor.tiles.map(t=>t||[0,0]))}
+function historyStep(key){
+ if(!editor[key].length)return
+ editor[key==='undo'?'redo':'undo'].push(editor.tiles);editor.tiles=editor[key].pop();editor.dirty=true;editorView(-1)
+}
+function exitEditor(){if(!editor.dirty||confirm('放弃未保存的修改？'))chooseMap(editor.id)}
+function saveMap(copy=false){
+ const name=$('mapTitle').value.trim()
+ if(!name)return warn('请输入地图名称')
+ const doc={name,id:(!copy&&editor.id)||Date.now().toString(36),tiles:editor.tiles}
+ const maps=libraryMaps().filter(m=>m.id!==doc.id)
+ if(maps.some(m=>m.name===name))return warn('已有同名地图，请更换名称')
+ try{localStorage.setItem(shelfKey,JSON.stringify([doc,...maps]))}catch{return warn('浏览器存储空间不足，保存失败')}
+ chooseMap(doc.id);warn('已保存 · '+name)
+}
+
+</script><script>
+const $=id=>document.getElementById(id),root=$('root'),names=['加强行军','精准打击','战机护航','地毯轰炸','部队动员','载具修理','定向侦察','空降伞兵','飞机侦察'],tips=['己方明棋移动 +2','己方大本营 6 格或已翻开侦察兵 4 格内的敌方地面明棋 −3','可选择抵消一次敌方打击或轰炸','己方大本营 6 格或已翻开侦察兵 4 格内，可见目标及邻格地面明棋 −2，建筑及驻军免疫','己方未驻防的步兵类明棋 +3','己方明棋坦克 +1','翻开敌方暗棋','距己方大本营至少 16 格的空地部署 5 人步兵，下一己方回合可行动。可空降至迷雾中，遇敌则伞兵全灭','全图选点 · 滚轮旋转 · 左键确认。视野持续 3 个己方回合（含本回合）'],types=['步兵','反坦克兵','坦克','战斗机','侦察兵']
+let s={},i=null,c=null,busy=false,queued=false,last='',timer
+function warn(t){$('msg').textContent=t;clearTimeout(timer);timer=setTimeout(()=>$('msg').textContent='',3000)}
+let inputSerial=0,sentSerial=0,closedRoom=false
+for(const event of ['pointerdown','keydown','wheel'])document.addEventListener(event,e=>{
+ if(e.isTrusted&&s.code&&!e.repeat)inputSerial++
+},{capture:true,passive:true})
+async function send(a='',j=i,confirmed=false){
+if(closedRoom||playing&&a)return;if(busy){
+ if(a&&busy==='poll'&&!queued){
+  queued=true
+  let previous=last
+  while(busy)await new Promise(r=>setTimeout(r,40))
+  queued=false
+  if(last===previous)return send(a,j,confirmed)
+ }
+ return
+}
+busy=a||"poll"
+const serial=inputSerial
+try{
+let code=s.code||$('code')?.value.trim().toUpperCase()||location.hash.slice(1)
+let d=await(await requestGame({signal:AbortSignal.timeout(14000),method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({activity:serial!==sentSerial,custom:a==='create'&&selectedMap?{name:selectedMap.name,tiles:selectedMap.tiles}:undefined,a,i,j,c:a==="deploy"?reserveSlot:c,angle:reconAngle,confirm:confirmed,rev:s.rev,code,stage:s.pending?.stage,key:sessionStorage[code]})})).json()
+if(d.error){
+ if(d.error.includes('房间已自动关闭')){
+  closedRoom=true
+  document.querySelectorAll('dialog').forEach(el=>el.close())
+  const box=document.createElement('dialog')
+  box.innerHTML='<h2>房间已自动关闭</h2><p>双方连续 5 分钟没有操作。</p><button class=gold>返回大厅</button>'
+  document.body.append(box);box.oncancel=e=>e.preventDefault()
+  box.querySelector('button').onclick=()=>location.replace(location.pathname)
+  box.showModal();return
+ }
+ if(s.code&&d.error.includes('房间不存在')){last='';$('status').innerHTML='房间暂不可用 · 正在重试 <button onclick="location.replace(location.pathname)">返回大厅</button>'}
+ return warn(d.error)}
+sentSerial=serial
+sessionStorage[d.code]=d.key;if(location.hash!=='#'+d.code)history.replaceState(null,'','#'+d.code)
+if(d.same)return;let str=JSON.stringify(d)
+if(a||last!==str){if(a||d.turn!==s.turn)i=c=reserveSlot=null;receive(d);last=str}
+}catch(e){warn('连接中断，正在自动重连')}finally{busy=false}}
+setInterval(()=>{if(s.code&&!queued)send()},900)
+function pick(j){
+if(playing||s.pending||discarding||swapping)return;if(s.turn!==s.p||s.win)return warn('当前不能行动')
+if(reserveSlot!=null){
+ if(!s.deploy.includes(j))return warn('请选择己方大本营旁的绿色空格')
+ return send('deploy',j)
+}
+if(c!==null&&[1,3,6].includes(s.hand[c])&&isBuilding(j))return warn('该指挥卡不能选择建筑或战略要地')
+if(c!==null&&[1,3,6].includes(s.hand[c])&&s.terrain[j]===-1)return warn('目标位于战争迷雾中')
+if(c!==null)return send('card',j)
+if(s.u[j]?.p===s.p){i=i===j?null:j;render()}
+else if(s.u[i]?.fresh)warn('伞兵落地回合无法进行任何操作。需要等到下一回合。');else if(i!==null)send('go',j);else warn('请先选择己方部队')}
+function render(){
+let {code,p,ready,online,u,turn,win}=s
+if(!code){landing();return}
+$('status').textContent='V0.20 · 房间 '+code+'　 /　 玩家 '+(p+1)+(online?' · 已连接':' · 等待对方连接')
+if(s.prep)return prepareBattle()
+if(!u){root.innerHTML=`<article><small>作战大厅　 /　 ROOM</small><h1>${code}</h1><b>${escapeText(s.mapName)}</b><br>${apiBase?'将房间码发给好友':'在同一浏览器新标签页中加入房间'}<br><button onclick="window.open(location.href,'_blank','noopener')">${apiBase?'打开邀请页':'打开玩家 2 窗口'}</button><p>●　玩家 1　主机　　${!p||online?'在线':'离线'}</p><p>●　玩家 2　　　　 ${ready?'已准备':online||p?'未准备':'等待加入'}</p><button class=gold ${!online||!p&&!ready?'disabled':''} onclick="send('${p?'ready':'start'}')">${p?ready?'取消准备':'准备就绪':'开始游戏'}</button></article>`;return}
+battle()}
+render();if(/^#[A-F0-9]{6}$/.test(location.hash)){ chooseMap();$('code').value=location.hash.slice(1);send('join')}
+</script>
